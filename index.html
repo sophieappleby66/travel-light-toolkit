@@ -237,8 +237,8 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
 
   <span class="eyebrow">Reise-Nachschlagewerk für Mamas</span>
   <h1>Welches Öl kommt <em>mit</em>?</h1>
-  <p class="lead">Zwei Klicks, und du weißt, was für dein Kind ins Necessaire gehört, was für dich, und was du im Auto oder im Handgepäck brauchst.</p>
-  <p style="font-size:13px;color:var(--tinte-weich);margin-top:10px;max-width:46ch">Alle Öle in diesem Guide sind reine dōTERRA-Öle. Das ist mein Erfahrungs- und Ausbildungsbereich. Zu anderen Marken kann ich keine Aussage treffen.</p>
+  <p class="lead">Drei Klicks, und du weißt, was für dein Kind ins Necessaire gehört, was für dich, und was du im Auto oder im Handgepäck brauchst.</p>
+  <p style="font-size:13px;color:var(--tinte-weich);margin-top:10px;max-width:46ch">Alle Öle in diesem Guide sind reine dōTERRA-Öle, mit zwei bewussten Ausnahmen: Cajeput (Erkältung) und Calendulaöl (wunder Po), die es bei dōTERRA nicht gibt. Das ist mein Erfahrungs- und Ausbildungsbereich. Zu anderen Marken kann ich sonst keine Aussage treffen.</p>
   <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px;max-width:46ch">Dieser Guide beruht auf persönlicher Erfahrung und Empfehlung, nicht auf medizinischer Beratung. Er ersetzt keinen Arztbesuch. Bei akuten oder anhaltenden Symptomen wende dich bitte an Kinderarzt, Hebamme oder Apotheke.</p>
 
   <div class="step" id="gespeicherte-reisen-wrap" hidden>
@@ -249,7 +249,17 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
   <div class="rule"></div>
 
   <div class="step">
-    <span class="step-label">1 · Wie viele Tage seid ihr weg?</span>
+    <span class="step-label">1 · Wie alt ist dein Kind?</span>
+    <div class="opts" id="alter">
+      <button class="opt" data-v="baby1" aria-pressed="false">0–6 Monate<small>0,25 % Verdünnung</small></button>
+      <button class="opt" data-v="baby2" aria-pressed="false">6–12 Monate<small>bis 0,5 % Verdünnung</small></button>
+      <button class="opt" data-v="kleinkind" aria-pressed="true">1–5 Jahre<small>1–2 % Verdünnung</small></button>
+      <button class="opt" data-v="aelter" aria-pressed="false">6–11 Jahre<small>ältere Geschwister</small></button>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-label">2 · Wie viele Tage seid ihr weg?</span>
     <div class="stepper">
       <button class="step-btn" id="minus" aria-label="Ein Tag weniger">−</button>
       <input id="days" type="number" min="1" max="60" value="2" inputmode="numeric" aria-label="Anzahl der Reisetage">
@@ -264,7 +274,7 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
   </div>
 
   <div class="step">
-    <span class="step-label">2 · Womit reist ihr?</span>
+    <span class="step-label">3 · Womit reist ihr?</span>
     <div class="opts" id="mittel">
       <button class="opt" data-v="auto" aria-pressed="false">Auto<small>Eigenes Tempo, eigene Pausen</small></button>
       <button class="opt" data-v="flug" aria-pressed="false">Flugzeug<small>Gate, Boarding, 100-ml-Regel</small></button>
@@ -306,11 +316,14 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
       <p style="font-size:14px;color:var(--tinte-weich);margin-top:8px">Alle Rezepte in diesem Guide sind für die Hautanwendung gedacht. Hast du einen kleinen Reise-Diffuser dabei, kannst du die genannten Öle dort ebenfalls verwenden. Kein Muss, aber ein schönes Extra für unterwegs.</p>
       <table>
         <tr><th>Alter</th><th>Konzentration</th><th>Tropfen auf 30 ml</th></tr>
+        <tr><td>0 bis 6 Monate</td><td>0,25 %</td><td>1 bis 2 Tropfen</td></tr>
+        <tr><td>6 bis 12 Monate</td><td>bis 0,5 %</td><td>bis 3 Tropfen</td></tr>
         <tr><td>1 bis 5 Jahre</td><td>1 bis 2 %</td><td>6 bis 12 Tropfen</td></tr>
         <tr><td>6 bis 11 Jahre</td><td>1 bis 5 %</td><td>6 bis 30 Tropfen</td></tr>
         <tr><td>Erwachsene</td><td>2 bis 3 %</td><td>12 bis 18 Tropfen</td></tr>
       </table>
-      <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px">Werte nach den Verdünnungsrichtlinien der essential Knowledge Series. Dieser Guide ist für Kinder ab 1 Jahr ausgelegt.</p>
+      <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px">Werte für 1 Jahr und älter nach den Verdünnungsrichtlinien der essential Knowledge Series, Werte für 0 bis 12 Monate nach dem Fachbuch "Natürlich Mama" (JOY Verlag). Für Babys ist die Auswahl bewusst kleiner gehalten, wähle oben "0–6 Monate" oder "6–12 Monate", um nur die für dieses Alter geeigneten Karten zu sehen.</p>
+
 
       <h3>Diese Öle bleiben zuhause</h3>
       <div class="taboo">
@@ -330,7 +343,7 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
         <tr><td>Kein Plastik</td><td>Ätherische Öle können Weichmacher aus Kunststoff lösen. Nutze zum Mischen und Nachfüllen Glasflaschen, nie Plastikbehälter oder -flaschen.</td></tr>
       </table>
 
-      <p class="disclaimer">Dieser Guide ist ein Wohlfühl-Nachschlagewerk, kein medizinischer Rat, und für Kinder ab 1 Jahr ausgelegt. Bei jüngeren Babys, in der Schwangerschaft, bei Erkrankungen, Asthma oder Epilepsie sprich vorher mit Kinderarzt, Hebamme oder Apotheke.</p>
+      <p class="disclaimer">Dieser Guide ist ein Wohlfühl-Nachschlagewerk, kein medizinischer Rat. Bei Frühchen, in der Schwangerschaft, bei Erkrankungen, Asthma oder Epilepsie sprich vorher mit Kinderarzt, Hebamme oder Apotheke.</p>
     </div>
   </details>
 
@@ -356,12 +369,22 @@ const DATA = {
       {oil:"Ingwer", age:"ab 2 Jahren", why:"Der Klassiker bei Reiseübelkeit.", how:"<b>Nur schnuppern:</b> 1 Tropfen auf einen Riechstift oder ein Taschentuch, das dein Kind selbst in der Hand hält. Nicht auf die Haut, nicht in den Diffuser. Selbst dosieren dürfen beruhigt zusätzlich."},
       {oil:"Rote Mandarine", age:"ab 1 Jahr", why:"Gegen Unruhe und Quengeln, ohne müde zu machen.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf den Kragen oder auf einen Filz-Anhänger am Kindersitz. Wirkt auch bei dir, das ist der Punkt."},
       {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Runterkommen nach dem Aussteigen, Einschlafen im fremden Bett.", how:"<b>So geht's:</b> Roll-on in 1-Prozent-Verdünnung, abends auf Nacken und Fußsohlen einmassieren. Achte auf <i>Lavandula angustifolia</i>, nicht Lavandin."},
-      {oil:"Zitrone", age:"ab 2 Jahren", why:"Frische Nase, wenn die Luft im Auto steht.", how:"<b>Nur über die Nase:</b> 1 Tropfen auf ein Tuch am Lüftungsgitter. Nicht auf die Haut, wenn danach Sonne kommt."}
+      {oil:"Zitrone", age:"ab 2 Jahren", why:"Frische Nase, wenn die Luft im Auto steht.", how:"<b>Nur über die Nase:</b> 1 Tropfen auf ein Tuch am Lüftungsgitter. Nicht auf die Haut, wenn danach Sonne kommt."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen, anderer Rhythmus, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Liegen in der Schale.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen. Bei Zwischenstopps das Kind kurz aus der Schale nehmen, damit die Haut atmen kann."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Auto beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente auf der Rückbank.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Kindersitz.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe auf der Rückbank.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
     ],
     mama:[
       {oil:"Grapefruit oder Zitrone", age:"für dich", why:"Wach am Steuer, ohne das Kind zu beduften.", how:"<b>So geht's:</b> Riechstift direkt unter deiner Nase. Pfefferminze wäre dein Reflex, aber im geschlossenen Auto atmet dein Kind sie mit. Deshalb Zitrus."},
       {oil:"Weihrauch", age:"für dich", why:"Für den Moment, in dem hinten alles eskaliert.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf die Handgelenke, an der nächsten Ampel. Dreimal tief ein und aus."},
-      {oil:"Lavendel fein", age:"für dich", why:"Ankommen und abschalten, wenn das Kind schläft.", how:"<b>So geht's:</b> Derselbe Roll-on wie beim Kind. Ein Fläschchen weniger im Gepäck."}
+      {oil:"Lavendel fein", age:"für dich", why:"Ankommen und abschalten, wenn das Kind schläft.", how:"<b>So geht's:</b> Derselbe Roll-on wie beim Kind. Ein Fläschchen weniger im Gepäck."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
     ],
     pack:[
       {t:"Riechstift Ingwer", s:"vorbereitet, nicht erst im Auto"},
@@ -382,12 +405,22 @@ const DATA = {
       {oil:"Rote Mandarine", age:"ab 1 Jahr", why:"Für Boarding und Warteschlange, wenn die Anspannung steigt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf den Kragen, bevor ihr zum Gate geht. Nicht erst, wenn geweint wird."},
       {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Vor dem Start, damit der Körper aus dem Alarm kommt.", how:"<b>So geht's:</b> Roll-on auf Handgelenke und Nacken beim Anschnallen. Dazu Hand auf den Brustkorb und langsam atmen, dein Kind macht das mit."},
       {oil:"Römische Kamille", age:"ab 1 Jahr", why:"Das Notfall-Öl bei Reizüberflutung und Meltdown.", how:"<b>So geht's:</b> Roll-on, 1 Prozent, auf die Fußsohlen. Sanftestes Öl im Set, du kannst nicht viel falsch machen."},
-      {oil:"Ingwer", age:"ab 2 Jahren", why:"Turbulenzen und flauer Magen.", how:"<b>Nur schnuppern:</b> Riechstift. Und: Ohrendruck löst kein Öl. Trinken, saugen, gähnen. Nie etwas ins Ohr geben."}
+      {oil:"Ingwer", age:"ab 2 Jahren", why:"Turbulenzen und flauer Magen.", how:"<b>Nur schnuppern:</b> Riechstift. Und: Ohrendruck löst kein Öl. Trinken, saugen, gähnen. Nie etwas ins Ohr geben."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen am Zielort, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Sitzen im Flugzeug.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Flieger beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente beim Boarding.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Flugzeug.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe und Reizüberflutung im Flieger.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
     ],
     mama:[
       {oil:"Lavendel fein", age:"für dich", why:"Wenn Flug plus Kind plus Blicke der anderen zu viel wird.", how:"<b>So geht's:</b> Roll-on ans Handgelenk, Handrücken an die Nase, vier Sekunden ein, sechs Sekunden aus."},
       {oil:"Weihrauch", age:"für dich", why:"Tiefer atmen, wenn der Kopf schon dreht.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in die Handfläche vor dem Boarding."},
-      {oil:"Rote Mandarine", age:"für dich", why:"Stimmung halten, auch bei zwei Stunden Verspätung.", how:"<b>So geht's:</b> Dasselbe Fläschchen wie beim Kind. Am Kragen reicht."}
+      {oil:"Rote Mandarine", age:"für dich", why:"Stimmung halten, auch bei zwei Stunden Verspätung.", how:"<b>So geht's:</b> Dasselbe Fläschchen wie beim Kind. Am Kragen reicht."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
     ],
     pack:[
       {t:"Alle Roll-ons in einen Zip-Beutel", s:"1 Liter, durchsichtig, jedes Fläschchen unter 100 ml"},
@@ -410,17 +443,28 @@ const DATA = {
       {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Der Schlafanker im fremden Bett, jeden Abend gleich.", how:"<b>So geht's:</b> Roll-on, 1 Prozent, Fußsohlen und Nacken. Gleiche Uhrzeit, gleicher Ablauf wie zuhause. Genau das ist der Trick."},
       {oil:"Zedernholz", age:"ab 2 Jahren", why:"Erdend, wenn dein Kind nachts in einem fremden Zimmer aufwacht.", how:"<b>So geht's:</b> 1 Tropfen verdünnt, mit Lavendel im selben Roll-on. Riecht warm, nicht süß."},
       {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen, anderer Rhythmus, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Liegen in der Schale.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen. Bei Zwischenstopps das Kind kurz aus der Schale nehmen, damit die Haut atmen kann."},
       {oil:"Teebaum", age:"ab 2 Jahren", why:"Aufgeschürftes Knie, Reisehygiene.", how:"<b>Stark verdünnt:</b> maximal 1 Prozent, nur auf kleine Schrammen. Erst reinigen, dann pflegen."},
       {oil:"Zedernholz, Citronella oder TerraShield", age:"ab 3 Jahren", why:"Mücken am See und auf der Terrasse.", how:"<b>So geht's:</b> Am schnellsten mit TerraShield fertig aufsprühen. Selbst gemischt: Zedernholz oder Citronella, 1 Prozent in Trägeröl, dünn auf freie Hautstellen. Nicht ins Gesicht. Alle zwei Stunden erneuern, ätherische Öle halten kürzer als Chemie."},
       {oil:"Weihrauch", age:"ab 1 Jahr", why:"Für Tage, an denen sich dein Kind einfach nicht wohl fühlt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl auf Hand- und Fußsohlen einmassieren, am besten vor dem Schlafen. Kein Ersatz für ärztlichen Rat bei Fieber oder anhaltenden Beschwerden."},
-      {oil:"dōTERRA Air", age:"ab 6 Jahren", why:"Für ein freies Gefühl beim Atmen, wenn die Nase mal wieder zu ist.", how:"<b>So geht's:</b> Verdünnt auf die Brust auftragen. Enthält Eukalyptus und Pfefferminze, deshalb erst ab 6 Jahren geeignet. Bei jüngeren Kindern greifst du stattdessen zum Weihrauch oben."},
-      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."}
+      {oil:"dōTERRA Air", nurAb6:true, age:"ab 6 Jahren", why:"Für ein freies Gefühl beim Atmen, wenn die Nase mal wieder zu ist.", how:"<b>So geht's:</b> Verdünnt auf die Brust auftragen. Enthält Eukalyptus und Pfefferminze, deshalb erst ab 6 Jahren geeignet. Bei jüngeren Kindern greifst du stattdessen zum Weihrauch oben."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Lavendel fein mit Cajeput", age:"ab 1 Jahr", why:"Für Tage, an denen die Nase zu ist und die Laune leidet.", how:"<b>So geht's:</b> Cajeput ist kein dōTERRA-Öl, hier weichen wir bewusst auf eine andere Marke aus. Stark verdünnt (max. 0,5 Prozent, 1 Tropfen Cajeput plus 1 Tropfen Lavendel fein auf 10 ml Trägeröl) auf die Brust auftragen. Nur bei Kindern, die schon selbst abhusten können, sonst kann sich Schleim stauen. Alternative: 2 Tropfen Cajeput in den Diffuser."},
+      {oil:"Calendulaöl", age:"ab 1 Jahr", why:"Für den wunden Po nach langem Sitzen im Kindersitz.", how:"<b>So geht's:</b> Calendulaöl ist ebenfalls kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl für den Windelbereich. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."},
+      {oil:"Helichrysum (Immortelle)", age:"ab 1 Jahr", why:"Für Beulen und blaue Flecken, wenn beim Toben mal wieder was passiert.", how:"<b>So geht's:</b> Am einfachsten mit Helichrysum Touch, das ist schon mit Trägeröl vorverdünnt. Punktuell auf die betroffene Stelle auftragen, nicht auf offene Haut."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Auto beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente auf der Rückbank.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Kindersitz.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker im fremden Bett, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe auf der Rückbank und Reizüberflutung am Zielort.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
     ],
     mama:[
       {oil:"Grapefruit oder Zitrone", age:"für dich", why:"Wach am Steuer, ohne Kinderlungen zu beduften.", how:"<b>So geht's:</b> Riechstift unter der Nase, plus echte Pausen. Alle zwei Stunden raus, das kann kein Öl ersetzen."},
       {oil:"Weihrauch mit Copaiba", age:"für dich", why:"Nacken und Rücken nach sechs Stunden Fahrt.", how:"<b>So geht's:</b> 2 bis 3 Prozent in Trägeröl, abends einmassieren. Warm zwischen den Händen anwärmen."},
       {oil:"Lavendel fein", age:"für dich", why:"Schlafen im fremden Bett, auch für dich.", how:"<b>So geht's:</b> Roll-on. Nimm bewusst dein eigenes Ritual mit, nicht nur das des Kindes."},
-      {oil:"Pfefferminze", age:"nur du, nie im Auto", why:"Kopf und Verdauung nach zu viel Restaurant.", how:"<b>Wichtig:</b> Nur außerhalb des Autos und nicht in geschlossenen Räumen mit Kind unter 6. Verdünnt in den Nacken, Abstand zum Gesicht."}
+      {oil:"Pfefferminze", age:"nur du, nie im Auto", why:"Kopf und Verdauung nach zu viel Restaurant.", how:"<b>Wichtig:</b> Nur außerhalb des Autos und nicht in geschlossenen Räumen mit Kind unter 6. Verdünnt in den Nacken, Abstand zum Gesicht."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
     ],
     pack:[
       {t:"Basis-Set: Lavendel, Mandarine, Kamille, Ingwer", s:"vier Öle decken 90 Prozent ab"},
@@ -431,6 +475,7 @@ const DATA = {
       {t:"Kuscheltier mit Duft-Anker", s:"und ein Ersatz-Fläschchen des Anker-Öls"},
       {t:"Abendritual im Koffer", s:"gleiche Gutenachtgeschichte, gleiches Öl, gleiche Reihenfolge"},
       {t:"Öle dunkel und kühl lagern", s:"nicht im Auto in der Sonne, das killt sie"},
+      {t:"Beim Camping: nicht in die Kühlbox, nicht ins heiße Zelt", s:"im Schatten eingegraben halten Öle die Temperatur am stabilsten"},
       {t:"Spuckbeutel, Feuchttücher, Wechselkleidung", s:"griffbereit im Innenraum"}
     ]
   },
@@ -443,18 +488,30 @@ const DATA = {
       {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Der Schlafanker, im Flieger und dann jeden Abend.", how:"<b>So geht's:</b> Roll-on auf Fußsohlen. Gleiches Öl wie zuhause, sonst funktioniert der Anker nicht."},
       {oil:"Römische Kamille", age:"ab 1 Jahr", why:"Reizüberflutung, Meltdown, zu viele fremde Menschen.", how:"<b>So geht's:</b> Roll-on, 1 Prozent, Fußsohlen. Dazu raus aus der Situation, wenn möglich."},
       {oil:"Ingwer", age:"ab 2 Jahren", why:"Turbulenzen, Bustransfer, Bootsausflug.", how:"<b>Nur schnuppern:</b> Riechstift bleibt die ganze Reise in der Handtasche."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen am Zielort, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Sitzen im Flugzeug.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen."},
       {oil:"Zedernholz", age:"ab 2 Jahren", why:"Bei Zeitverschiebung, damit der Abend sich nach Abend anfühlt.", how:"<b>So geht's:</b> Abends mit Lavendel im Roll-on, Licht dimmen. Morgens dagegen Zitrus und Tageslicht. Der Duft gibt dem Körper die Uhrzeit vor."},
       {oil:"Teebaum", age:"ab 2 Jahren", why:"Kleine Wunden, Sandkorn-Schrammen, Reisehygiene.", how:"<b>Stark verdünnt:</b> maximal 1 Prozent. Für die Hände lieber normales Handgel, das ist ehrlicher."},
       {oil:"Zedernholz, Citronella oder TerraShield", age:"ab 3 Jahren", why:"Mücken am Zielort.", how:"<b>Wichtig:</b> TerraShield fertig ist die unkomplizierteste Reisevariante. In Regionen mit Malaria oder Dengue reicht ätherisches Öl aber nicht. Da gehört ein geprüftes Mittel dazu, ohne Diskussion."},
       {oil:"Weihrauch", age:"ab 1 Jahr", why:"Für Tage, an denen der neue Ort und das viele Neue einfach zu viel werden.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl auf Hand- und Fußsohlen einmassieren, am besten vor dem Schlafen. Kein Ersatz für ärztlichen Rat bei Fieber oder anhaltenden Beschwerden."},
-      {oil:"dōTERRA Air", age:"ab 6 Jahren", why:"Für ein freies Gefühl beim Atmen, wenn die Nase mal wieder zu ist.", how:"<b>So geht's:</b> Verdünnt auf die Brust auftragen. Enthält Eukalyptus und Pfefferminze, deshalb erst ab 6 Jahren geeignet. Bei jüngeren Kindern greifst du stattdessen zum Weihrauch oben."},
-      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."}
+      {oil:"dōTERRA Air", nurAb6:true, age:"ab 6 Jahren", why:"Für ein freies Gefühl beim Atmen, wenn die Nase mal wieder zu ist.", how:"<b>So geht's:</b> Verdünnt auf die Brust auftragen. Enthält Eukalyptus und Pfefferminze, deshalb erst ab 6 Jahren geeignet. Bei jüngeren Kindern greifst du stattdessen zum Weihrauch oben."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Lavendel fein mit Cajeput", age:"ab 1 Jahr", why:"Für Tage im Flieger oder am Zielort, an denen die Nase zu ist.", how:"<b>So geht's:</b> Cajeput ist kein dōTERRA-Öl, hier weichen wir bewusst auf eine andere Marke aus. Stark verdünnt (max. 0,5 Prozent, 1 Tropfen Cajeput plus 1 Tropfen Lavendel fein auf 10 ml Trägeröl) auf die Brust auftragen. Nur bei Kindern, die schon selbst abhusten können, sonst kann sich Schleim stauen. Alternative: 2 Tropfen Cajeput in den Diffuser."},
+      {oil:"Calendulaöl", age:"ab 1 Jahr", why:"Für den wunden Po nach langem Sitzen im Flugzeug oder Transfer.", how:"<b>So geht's:</b> Calendulaöl ist ebenfalls kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl für den Windelbereich. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."},
+      {oil:"Helichrysum (Immortelle)", age:"ab 1 Jahr", why:"Für Beulen und blaue Flecken, wenn am Zielort mal wieder was passiert.", how:"<b>So geht's:</b> Am einfachsten mit Helichrysum Touch, das ist schon mit Trägeröl vorverdünnt. Punktuell auf die betroffene Stelle auftragen, nicht auf offene Haut."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Flieger beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente beim Boarding und in der Kabine.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Flugzeug.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe und Reizüberflutung im Flieger.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
     ],
     mama:[
       {oil:"Lavendel fein", age:"für dich", why:"Flugangst, Enge, das Gefühl, alle schauen zu dir.", how:"<b>So geht's:</b> Roll-on ans Handgelenk, vier Sekunden ein, sechs Sekunden aus."},
       {oil:"Weihrauch", age:"für dich", why:"Ankommen, wenn der Kopf noch im Transfer steckt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in die Handflächen, drei tiefe Züge, dann erst auspacken."},
       {oil:"Zitrone oder Grapefruit", age:"für dich", why:"Morgens gegen den Zeitzonen-Nebel.", how:"<b>So geht's:</b> Riechstift plus 20 Minuten Tageslicht direkt nach dem Aufstehen. Das Licht macht die Arbeit, das Öl macht die Routine."},
-      {oil:"Copaiba mit Lavendel", age:"für dich", why:"Rücken nach Nächten in fremden Betten und Kind auf der Hüfte.", how:"<b>So geht's:</b> 2 bis 3 Prozent in Trägeröl, abends."}
+      {oil:"Copaiba mit Lavendel", age:"für dich", why:"Rücken nach Nächten in fremden Betten und Kind auf der Hüfte.", how:"<b>So geht's:</b> 2 bis 3 Prozent in Trägeröl, abends."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
     ],
     pack:[
       {t:"Handgepäck: Roll-ons im Zip-Beutel", s:"jedes Fläschchen unter 100 ml, Beutel maximal 1 Liter"},
@@ -471,7 +528,7 @@ const DATA = {
 };
 
 /* ---------- Logik ---------- */
-let sel = {dauer:"kurz", tage:2, mittel:null, tab:"kind"};
+let sel = {dauer:"kurz", tage:2, mittel:null, tab:"kind", alter:"kleinkind"};
 const packState = {};
 let activeReiseName = null;
 
@@ -601,6 +658,13 @@ document.querySelectorAll("#mittel .opt").forEach(b=>b.onclick=()=>{
   });
   render();
 });
+document.querySelectorAll("#alter .opt").forEach(b=>b.onclick=()=>{
+  sel.alter = b.dataset.v;
+  document.querySelectorAll("#alter .opt").forEach(x=>{
+    x.setAttribute("aria-pressed", x.dataset.v === sel.alter ? "true" : "false");
+  });
+  if(sel.mittel){ render(); }
+});
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   sel.tab = b.dataset.t;
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.t===sel.tab ? "true":"false"));
@@ -627,13 +691,26 @@ function card(o){
   </div>`;
 }
 
+function kartePasstZuAlter(karte){
+  if(sel.alter === "baby1" || sel.alter === "baby2"){
+    return karte.band === sel.alter;
+  }
+  if(karte.band) return false;
+  if(sel.alter === "kleinkind" && karte.nurAb6) return false;
+  return true;
+}
+
 function renderPanel(){
   const d = DATA[`${sel.dauer}-${sel.mittel}`];
   const p = document.getElementById("panel");
   const key = `${sel.dauer}-${sel.mittel}`;
 
   if(sel.tab === "kind"){
-    p.innerHTML = card(ANKER.kind) + d.kind.map(card).join("");
+    const passende = d.kind.filter(kartePasstZuAlter);
+    const babyHinweis = (sel.alter === "baby1" || sel.alter === "baby2")
+      ? `<p style="font-size:13px;color:var(--tinte-weich);margin-bottom:10px">Für dieses Alter zeigen wir bewusst nur wenige, geprüfte Öle. Bei Erkältung, Fieber oder anhaltenden Beschwerden bei Babys gilt: zuerst der Kinderarzt.</p>`
+      : "";
+    p.innerHTML = babyHinweis + card(ANKER.kind) + passende.map(card).join("");
   } else if(sel.tab === "mama"){
     p.innerHTML = d.mama.map(card).join("");
   } else {
