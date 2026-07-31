@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll-on-Rezepte · Travel Light Toolkit Bonus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --braun:#a26a25;
+  --braun-tief:#7d5019;
+  --grau:#cfc5bd;
+  --beige:#ebe7e2;
+  --weiss:#ffffff;
+  --tinte:#1c1a18;
+  --tinte-weich:#5b544d;
+  --papier:#f5f2ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--papier);
+  color:var(--tinte);
+  font-family:'Jost',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:900px;margin:0 auto;padding:40px 24px 60px}
+
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:500;color:var(--braun);
+}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+  font-size:clamp(30px,5vw,44px);
+  line-height:1.05;
+  margin:12px 0 10px;
+}
+h1 em{font-style:italic;color:var(--braun)}
+.lead{max-width:52ch;color:var(--tinte-weich);font-size:16px}
+.rule{height:1px;background:var(--grau);margin:26px 0}
+
+.gruppe-label{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  margin:34px 0 14px;color:var(--tinte);
+}
+.gruppe-label:first-of-type{margin-top:10px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.karte{
+  border:1px solid var(--grau);background:var(--weiss);
+  padding:18px 20px;break-inside:avoid;
+}
+.karte-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.oel{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600}
+.alter{
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--braun);border:1px solid var(--grau);padding:3px 7px;white-space:nowrap;
+}
+.zweck{font-size:14px;color:var(--tinte-weich);margin-bottom:10px}
+.rezept{
+  background:var(--beige);padding:10px 12px;font-size:14px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;
+}
+.rezept b{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600}
+.anwendung{font-size:13px;color:var(--tinte-weich);padding-left:10px;border-left:2px solid var(--grau)}
+
+.hinweisbox{
+  background:var(--beige);border-left:3px solid var(--braun);
+  padding:16px 20px;font-size:14px;color:var(--tinte-weich);margin-top:30px;
+}
+.hinweisbox b{color:var(--tinte);font-weight:500}
+
+.riechstifte{margin-top:30px}
+.riechstifte ul{list-style:none;padding:0}
+.riechstifte li{
+  padding:10px 0;border-bottom:1px solid var(--beige);font-size:14px;
+  display:flex;justify-content:space-between;gap:10px;
+}
+.riechstifte li b{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600}
+.riechstifte li span{color:var(--tinte-weich);text-align:right}
+
+footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);text-align:center}
+
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .rezept{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media print{
+  body{background:#fff}
+  .karte{break-inside:avoid}
+  .wrap{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="eyebrow">Travel Light Toolkit · Bonus</span>
+  <h1>Roll-on-<em>Rezepte</em> zum Nachmachen</h1>
+  <p class="lead">Fertige Rezepturen für 10-ml-Roll-ons, damit du sie vor der Reise in Ruhe mischen kannst, statt unterwegs Tropfen zu zählen. Alle Verdünnungen entsprechen genau dem, was im Travel Light Toolkit für dieses Alter freigegeben ist.</p>
+
+  <div class="rule"></div>
+
+  <p class="gruppe-label">Für dein Kind (1–5 Jahre, 1 % Verdünnung)</p>
+  <div class="grid">
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Schlaf-Anker</span><span class="alter">ab 1 Jahr</span></div>
+      <p class="zweck">Für den Einschlafanker im fremden Bett, jeden Abend gleich.</p>
+      <div class="rezept"><span>Lavendel fein</span><b>2 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Abends auf Fußsohlen und Nacken.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Ruhe unterwegs</span><span class="alter">ab 1 Jahr</span></div>
+      <p class="zweck">Für Unruhe und Quengeln im Auto oder Flugzeug.</p>
+      <div class="rezept"><span>Rote Mandarine</span><b>2 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Auf den Kragen oder Kindersitz-Anhänger.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Bauchwohl</span><span class="alter">ab 2 Jahren</span></div>
+      <p class="zweck">Für drückenden Bauch nach fremdem Essen oder langer Fahrt.</p>
+      <div class="rezept"><span>Fenchel oder Ingwer</span><b>2 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Im Uhrzeigersinn um den Bauchnabel massieren.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Zahnwohl</span><span class="alter">ab 1 Jahr</span></div>
+      <p class="zweck">Für unruhige Momente, wenn gerade wieder ein Zahn kommt.</p>
+      <div class="rezept"><span>Copaiba</span><b>1 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Außen auf Wange und Kieferpartie, nie in den Mundbereich.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Aua-Roll-on</span><span class="alter">ab 1 Jahr</span></div>
+      <p class="zweck">Für Beulen und blaue Flecken vom Toben.</p>
+      <div class="rezept"><span>Helichrysum</span><b>2 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Punktuell auf die Stelle, nicht auf offene Haut. Alternativ fertig: Helichrysum Touch.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Haut-Roll-on</span><span class="alter">ab 1 Jahr</span></div>
+      <p class="zweck">Für Hautrötungen durch Hitze und langes Liegen in der Schale.</p>
+      <div class="rezept"><span>Lavendel fein</span><b>2 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Dünn auf die betroffene Stelle.</p>
+    </div>
+
+  </div>
+
+  <p class="gruppe-label">Für dich (2–3 % Verdünnung)</p>
+  <div class="grid">
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Feierabend-Massage</span><span class="alter">für dich</span></div>
+      <p class="zweck">Für Nacken und Rücken nach einem langen Reisetag.</p>
+      <div class="rezept"><span>Weihrauch mit Copaiba</span><b>4–6 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Abends einmassieren, warm zwischen den Händen anwärmen.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Ankommen &amp; Abschalten</span><span class="alter">für dich</span></div>
+      <p class="zweck">Zum Runterkommen, wenn das Kind endlich schläft.</p>
+      <div class="rezept"><span>Lavendel fein</span><b>4–6 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Handgelenke, Nacken, tief einatmen.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-top"><span class="oel">Zahnschmerz-Trost</span><span class="alter">für dich</span></div>
+      <p class="zweck">Für die Tage, an denen der eigene Zahn drückt.</p>
+      <div class="rezept"><span>On Guard</span><b>2 Tropfen</b></div>
+      <p class="anwendung">Auf 10 ml Trägeröl auffüllen. Außen auf die Wange, nie direkt auf Zahn oder Zahnfleisch.</p>
+    </div>
+
+  </div>
+
+  <div class="riechstifte">
+    <p class="gruppe-label" style="margin-top:0">Zum Schnuppern statt Auftragen</p>
+    <p style="font-size:14px;color:var(--tinte-weich);margin-bottom:6px">Diese zwei brauchen keinen Roll-on, ein Riechstift oder ein Tropfen auf ein Taschentuch reicht.</p>
+    <ul>
+      <li><b>Ingwer</b><span>bei Reiseübelkeit, nur schnuppern, nicht auf die Haut</span></li>
+      <li><b>Grapefruit oder Zitrone</b><span>für dich am Steuer, Riechstift unter der Nase</span></li>
+    </ul>
+  </div>
+
+  <div class="hinweisbox">
+    <b>Zur Sicherheit:</b> Alle Öle sind reine dōTERRA-Öle. Immer in ein Trägeröl geben, nie pur auf die Haut. Diese Rezepte ersetzen keinen Arztbesuch, bei akuten oder anhaltenden Symptomen wende dich an Kinderarzt, Hebamme oder Apotheke. Die vollständige Sicherheits- und Altersübersicht findest du im Travel Light Toolkit.
+  </div>
+
+  <footer>Travel Light Toolkit · Bonus-Rezepte · zum Ausdrucken oder Speichern</footer>
+</div>
+</body>
+</html>

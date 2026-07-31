@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erste-Hilfe-Karte · Travel Light Toolkit Bonus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --braun:#a26a25;
+  --braun-tief:#7d5019;
+  --grau:#cfc5bd;
+  --beige:#ebe7e2;
+  --weiss:#ffffff;
+  --tinte:#1c1a18;
+  --tinte-weich:#5b544d;
+  --papier:#f5f2ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--papier);
+  color:var(--tinte);
+  font-family:'Jost',system-ui,sans-serif;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;
+  padding:30px 16px 60px;
+}
+
+.karte{
+  width:100%;max-width:380px;
+  background:var(--weiss);
+  border:1px solid var(--grau);
+}
+
+.kopf{
+  padding:22px 22px 16px;
+  border-bottom:1px solid var(--grau);
+}
+.eyebrow{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:500;color:var(--braun);
+}
+.kopf h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;font-size:26px;line-height:1.1;
+  margin:8px 0 4px;
+}
+.kopf p{font-size:12.5px;color:var(--tinte-weich)}
+
+.liste{padding:6px 22px}
+.zeile{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:11px 0;border-bottom:1px solid var(--beige);
+}
+.zeile:last-child{border-bottom:0}
+.situation{font-size:13.5px;color:var(--tinte)}
+.oel{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;
+  text-align:right;white-space:nowrap;
+}
+.oel small{
+  display:block;font-family:'Jost',sans-serif;font-weight:300;
+  font-size:10.5px;color:var(--tinte-weich);
+}
+
+.sonderfall{
+  margin:14px 22px;padding:10px 12px;
+  background:var(--beige);border-left:3px solid var(--braun);
+  font-size:12px;color:var(--tinte-weich);
+}
+.sonderfall b{color:var(--tinte);font-weight:500}
+
+.regeln{
+  padding:16px 22px 20px;background:var(--tinte);color:var(--weiss);
+}
+.regeln .titel{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--beige);margin-bottom:8px;
+}
+.regeln ul{list-style:none;padding:0;font-size:12px;line-height:1.7;color:rgba(255,255,255,.85)}
+.regeln li::before{content:"— ";color:var(--braun)}
+
+footer{
+  text-align:center;padding:14px 22px;font-size:10.5px;color:var(--tinte-weich);
+}
+
+@media print{
+  body{padding:0;background:#fff}
+  .karte{border:none;max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="karte">
+
+  <div class="kopf">
+    <span class="eyebrow">Travel Light Toolkit · Bonus</span>
+    <h1>Erste-Hilfe auf einen Blick</h1>
+    <p>Öle mit dōTERRA, immer verdünnt in Trägeröl. Ausführliche Anleitung im Toolkit.</p>
+  </div>
+
+  <div class="liste">
+    <div class="zeile"><span class="situation">Reiseübelkeit</span><span class="oel">Ingwer<small>schnuppern</small></span></div>
+    <div class="zeile"><span class="situation">Unruhe, Quengeln</span><span class="oel">Rote Mandarine<small>auf den Kragen</small></span></div>
+    <div class="zeile"><span class="situation">Einschlafen</span><span class="oel">Lavendel fein<small>Fußsohlen</small></span></div>
+    <div class="zeile"><span class="situation">Bauchweh</span><span class="oel">Fenchel / Ingwer<small>um den Bauchnabel</small></span></div>
+    <div class="zeile"><span class="situation">Zahnen</span><span class="oel">Copaiba<small>außen auf die Wange</small></span></div>
+    <div class="zeile"><span class="situation">Beulen, blaue Flecken</span><span class="oel">Helichrysum<small>punktuell</small></span></div>
+    <div class="zeile"><span class="situation">Insektenstich</span><span class="oel">Zedernholz / TerraShield<small>auf freie Haut</small></span></div>
+    <div class="zeile"><span class="situation">Hitzefrieseln</span><span class="oel">Lavendel fein<small>dünn auftragen</small></span></div>
+    <div class="zeile"><span class="situation">Wunder Po</span><span class="oel">Calendulaöl<small>kein dōTERRA-Öl</small></span></div>
+    <div class="zeile"><span class="situation">Erkältung (1–5 J.)</span><span class="oel">Weihrauch<small>Brust, außen</small></span></div>
+  </div>
+
+  <div class="sonderfall">
+    <b>Ohrendruck im Flug:</b> Kein Öl hilft hier. Trinken, saugen, gähnen. Nie etwas ins Ohr geben.
+  </div>
+
+  <div class="regeln">
+    <p class="titel">Nie vergessen</p>
+    <ul>
+      <li>Immer verdünnt, nie pur auf die Haut</li>
+      <li>Ab 1 Jahr, jüngere Babys separat im Toolkit</li>
+      <li>Nie in Augen, Ohren oder Nase</li>
+      <li>Bei Fieber oder anhaltenden Symptomen: Kinderarzt</li>
+    </ul>
+  </div>
+
+  <footer>Travel Light Toolkit · zum Ausdrucken oder als Screenshot griffbereit</footer>
+</div>
+</body>
+</html>
