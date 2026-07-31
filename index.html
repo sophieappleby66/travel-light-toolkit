@@ -224,6 +224,30 @@ td:first-child{font-weight:500;white-space:nowrap}
 .disclaimer{font-size:13px;color:var(--tinte-weich);margin-top:22px}
 footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.04em}
 
+/* ---------- Boni ---------- */
+.boni{margin-top:38px}
+.boni-label{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--braun);font-weight:500;margin-bottom:12px;display:block;
+}
+.boni-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boni-karte{
+  display:block;background:var(--beige);border:1px solid var(--grau);
+  padding:20px 20px 18px;text-decoration:none;color:var(--tinte);
+  transition:border-color .18s;
+}
+.boni-karte:hover{border-color:var(--braun)}
+.boni-karte .titel{
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  margin-bottom:4px;color:var(--tinte);
+}
+.boni-karte .beschreibung{font-size:13px;color:var(--tinte-weich)}
+.boni-karte .pfeil{color:var(--braun);font-size:13px;margin-top:10px;display:block}
+
+@media(max-width:560px){
+  .boni-grid{grid-template-columns:1fr}
+}
+
 @media(max-width:560px){
   .opts{grid-template-columns:1fr}
   .result-head{flex-direction:column;gap:16px}
@@ -346,6 +370,22 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
       <p class="disclaimer">Dieser Guide ist ein Wohlfühl-Nachschlagewerk, kein medizinischer Rat. Bei Frühchen, in der Schwangerschaft, bei Erkrankungen, Asthma oder Epilepsie sprich vorher mit Kinderarzt, Hebamme oder Apotheke.</p>
     </div>
   </details>
+
+  <div class="boni">
+    <span class="boni-label">Deine Boni</span>
+    <div class="boni-grid">
+      <a class="boni-karte" href="roll-on-rezepte.html">
+        <span class="titel">Roll-on-Rezepte</span>
+        <span class="beschreibung">Fertige Rezepturen zum Nachmischen, bevor die Reise losgeht.</span>
+        <span class="pfeil">Ansehen →</span>
+      </a>
+      <a class="boni-karte" href="erste-hilfe-karte.html">
+        <span class="titel">Erste-Hilfe-Karte</span>
+        <span class="beschreibung">Alles auf einen Blick, zum Ausdrucken oder als Screenshot.</span>
+        <span class="pfeil">Ansehen →</span>
+      </a>
+    </div>
+  </div>
 
   <footer>Reise-Öl-Guide · Nachschlagewerk für Familien unterwegs</footer>
 </div>
@@ -746,4 +786,3 @@ setDays(2);
 </script>
 </body>
 </html>
-
