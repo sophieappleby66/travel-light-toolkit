@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reise-Öl-Guide: Was kommt mit, wenn das Kind mitkommt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --braun:#a26a25;
+  --braun-tief:#7d5019;
+  --grau:#cfc5bd;
+  --beige:#ebe7e2;
+  --weiss:#ffffff;
+  --tinte:#1c1a18;
+  --tinte-weich:#5b544d;
+  --papier:#f5f2ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--papier);
+  color:var(--tinte);
+  font-family:'Jost',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+
+/* ---------- Kopf ---------- */
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:500;color:var(--braun);
+}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+  font-size:clamp(34px,6vw,54px);
+  line-height:1.05;
+  margin:14px 0 12px;
+  letter-spacing:-.01em;
+}
+h1 em{font-style:italic;color:var(--braun)}
+.lead{max-width:46ch;color:var(--tinte-weich);font-size:17px}
+.rule{height:1px;background:var(--grau);margin:34px 0}
+
+/* ---------- Auswahl ---------- */
+.step{margin-bottom:26px}
+.step-label{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--tinte-weich);font-weight:500;margin-bottom:10px;display:block;
+}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  background:var(--weiss);
+  border:1px solid var(--grau);
+  border-radius:2px;
+  padding:16px 18px;
+  text-align:left;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:16px;
+  color:var(--tinte);
+  transition:border-color .18s, background .18s, transform .18s;
+}
+.opt:hover{border-color:var(--braun)}
+.opt:focus-visible{outline:2px solid var(--braun);outline-offset:2px}
+.opt small{display:block;color:var(--tinte-weich);font-size:13px;margin-top:3px}
+.opt[aria-pressed="true"]{
+  background:var(--braun);border-color:var(--braun);color:var(--weiss);
+}
+.opt[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+
+/* ---------- Tage-Eingabe ---------- */
+.stepper{
+  display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;
+  background:var(--weiss);border:1px solid var(--grau);border-radius:2px;padding:8px 14px;
+}
+.step-btn{
+  width:34px;height:34px;border:1px solid var(--grau);background:var(--weiss);
+  color:var(--braun);font-size:19px;line-height:1;cursor:pointer;border-radius:2px;
+  font-family:inherit;transition:background .15s,color .15s;
+}
+.step-btn:hover{background:var(--braun);color:var(--weiss);border-color:var(--braun)}
+.step-btn:focus-visible{outline:2px solid var(--braun);outline-offset:2px}
+#days{
+  width:62px;border:0;background:none;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--tinte);
+  -moz-appearance:textfield;
+}
+#days::-webkit-outer-spin-button,#days::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#days:focus{outline:0}
+#days:focus-visible{outline:2px solid var(--braun);outline-offset:2px}
+.days-unit{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinte-weich);margin-left:4px;
+}
+.hint{
+  margin-top:10px;font-size:13px;color:var(--tinte-weich);
+  padding-left:12px;border-left:2px solid var(--braun);
+}
+
+/* ---------- Ergebnis ---------- */
+#result[hidden]{display:none}
+.result-head{
+  display:flex;gap:22px;align-items:flex-start;
+  background:var(--beige);
+  border:1px solid var(--grau);
+  padding:22px;margin-bottom:2px;
+}
+.seal{
+  flex:0 0 112px;height:112px;width:112px;border-radius:50%;
+  border:1px solid var(--braun);
+  display:grid;place-content:center;text-align:center;
+  color:var(--braun);background:var(--weiss);
+  overflow:hidden;
+}
+.seal span{display:block;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase}
+.seal strong{
+  font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;
+  display:block;line-height:1.05;margin:3px 0;
+}
+.result-head h2{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;margin-bottom:6px;
+}
+.result-head p{font-size:15px;color:var(--tinte-weich);max-width:48ch}
+
+/* ---------- Tabs ---------- */
+.suche-wrap{
+  margin:22px 0 4px;background:var(--braun);padding:16px 18px;
+}
+.suche-label{
+  display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);margin-bottom:8px;font-weight:500;
+}
+.suche-wrap input{
+  width:100%;padding:13px 14px;
+  border:0;background:var(--weiss);
+  font-family:inherit;font-size:15px;color:var(--tinte);
+}
+.suche-wrap input::placeholder{color:var(--tinte-weich)}
+.suche-wrap input:focus-visible{outline:2px solid var(--tinte);outline-offset:1px}
+
+#suche-ergebnisse{margin-bottom:28px}
+#suche-ergebnisse:not(:empty){
+  border:1px solid var(--grau);border-top:0;background:var(--weiss);padding:8px 22px 18px;margin-bottom:24px;
+}
+#suche-ergebnisse .treffer-hinweis{font-size:13px;color:var(--tinte-weich);padding:14px 0 4px}
+
+.tabs{display:flex;border:1px solid var(--grau);border-top:0;background:var(--weiss)}
+.tab{
+  flex:1;padding:14px 8px;background:none;border:0;border-right:1px solid var(--grau);
+  font-family:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tinte-weich);cursor:pointer;
+}
+.tab:last-child{border-right:0}
+.tab[aria-selected="true"]{background:var(--tinte);color:var(--weiss)}
+.tab:focus-visible{outline:2px solid var(--braun);outline-offset:-2px}
+
+/* ---------- Karten ---------- */
+.panel{border:1px solid var(--grau);border-top:0;background:var(--weiss);padding:8px 22px 22px}
+
+/* ---------- Reise speichern ---------- */
+.save-reise{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--grau);border-top:0;background:var(--beige);
+  padding:16px 22px;
+}
+.save-reise input{
+  flex:1;min-width:180px;padding:10px 12px;
+  border:1px solid var(--grau);border-radius:2px;
+  font-family:inherit;font-size:14px;background:var(--weiss);color:var(--tinte);
+}
+.save-reise input:focus-visible{outline:2px solid var(--braun);outline-offset:1px}
+.save-reise button{
+  padding:10px 18px;border:1px solid var(--braun);background:var(--braun);color:var(--weiss);
+  font-family:inherit;font-size:13px;letter-spacing:.03em;cursor:pointer;border-radius:2px;
+  white-space:nowrap;
+}
+.save-reise button:hover{background:var(--braun-tief);border-color:var(--braun-tief)}
+.save-status{font-size:12px;color:var(--tinte-weich)}
+
+.reisen-liste{display:flex;flex-wrap:wrap;gap:8px}
+.reise-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--weiss);border:1px solid var(--grau);border-radius:20px;
+  padding:8px 8px 8px 16px;font-family:inherit;font-size:13px;color:var(--tinte);cursor:pointer;
+}
+.reise-chip:hover{border-color:var(--braun)}
+.reise-chip .del{
+  color:var(--tinte-weich);font-size:15px;line-height:1;padding:3px 7px;border-radius:50%;
+}
+.reise-chip .del:hover{color:var(--weiss);background:var(--braun)}
+.card{padding:20px 0;border-bottom:1px solid var(--beige)}
+.card:last-child{border-bottom:0}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.oil{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+.age{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--braun);border:1px solid var(--grau);padding:3px 8px;white-space:nowrap;
+}
+.why{margin-top:4px;font-size:16px}
+.how{
+  margin-top:8px;font-size:14px;color:var(--tinte-weich);
+  padding-left:14px;border-left:2px solid var(--grau);
+}
+.how b{font-weight:500;color:var(--tinte)}
+
+/* ---------- Packliste ---------- */
+.pack{list-style:none;padding:0}
+.pack li{border-bottom:1px solid var(--beige)}
+.pack li:last-child{border-bottom:0}
+.pack label{display:flex;gap:12px;align-items:flex-start;padding:14px 0;cursor:pointer}
+.pack input{
+  appearance:none;flex:0 0 18px;height:18px;margin-top:3px;
+  border:1px solid var(--braun);border-radius:2px;background:var(--weiss);cursor:pointer;
+}
+.pack input:checked{background:var(--braun)}
+.pack input:checked::after{content:"✓";color:#fff;font-size:12px;display:grid;place-content:center;height:100%}
+.pack input:focus-visible{outline:2px solid var(--braun);outline-offset:2px}
+.pack input:checked + span{color:var(--tinte-weich);text-decoration:line-through}
+.pack span small{display:block;font-size:13px;color:var(--tinte-weich);text-decoration:none}
+.pack-note{font-size:13px;color:var(--tinte-weich);margin-top:16px}
+
+/* ---------- Sicherheit ---------- */
+.safety{margin-top:34px;border:1px solid var(--tinte);background:var(--weiss)}
+.safety summary{
+  padding:16px 20px;cursor:pointer;list-style:none;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.safety summary::-webkit-details-marker{display:none}
+.safety[open] summary{background:var(--tinte);color:var(--weiss)}
+.safety-body{padding:6px 20px 24px}
+.safety h3{
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin:20px 0 8px;
+}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--beige)}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte-weich);font-weight:500}
+td:first-child{font-weight:500;white-space:nowrap}
+.taboo{background:var(--beige);padding:14px 16px;font-size:14px;margin-top:8px;border-left:3px solid var(--braun)}
+.taboo b{font-weight:600}
+.disclaimer{font-size:13px;color:var(--tinte-weich);margin-top:22px}
+footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.04em}
+
+.bestell-link{
+  margin-top:22px;font-size:13px;color:var(--tinte-weich);text-align:center;
+}
+.bestell-link a{color:var(--braun);text-decoration:none;font-weight:500}
+.bestell-link a:hover{text-decoration:underline}
+
+/* ---------- Boni ---------- */
+.boni{margin-top:38px}
+.boni-label{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--braun);font-weight:500;margin-bottom:12px;display:block;
+}
+.boni-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boni-karte{
+  display:block;background:var(--beige);border:1px solid var(--grau);
+  padding:20px 20px 18px;text-decoration:none;color:var(--tinte);
+  transition:border-color .18s;
+}
+.boni-karte:hover{border-color:var(--braun)}
+.boni-karte .titel{
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  margin-bottom:4px;color:var(--tinte);
+}
+.boni-karte .beschreibung{font-size:13px;color:var(--tinte-weich)}
+.boni-karte .pfeil{color:var(--braun);font-size:13px;margin-top:10px;display:block}
+
+@media(max-width:560px){
+  .boni-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .result-head{flex-direction:column;gap:16px}
+  .tab{font-size:10px;letter-spacing:.08em;padding:12px 4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="eyebrow">Reise-Nachschlagewerk für Mamas</span>
+  <h1>Welches Öl kommt <em>mit</em>?</h1>
+  <p class="lead">Drei Klicks, und du weißt, was für dein Kind ins Necessaire gehört, was für dich, und was du im Auto oder im Handgepäck brauchst.</p>
+  <p style="font-size:13px;color:var(--tinte-weich);margin-top:10px;max-width:46ch">Alle Öle in diesem Guide sind reine dōTERRA-Öle, mit zwei bewussten Ausnahmen: Cajeput (Erkältung) und Calendulaöl (wunder Po), die es bei dōTERRA nicht gibt. Das ist mein Erfahrungs- und Ausbildungsbereich. Zu anderen Marken kann ich sonst keine Aussage treffen.</p>
+  <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px;max-width:46ch">Dieser Guide beruht auf persönlicher Erfahrung und Empfehlung, nicht auf medizinischer Beratung. Er ersetzt keinen Arztbesuch. Bei akuten oder anhaltenden Symptomen wende dich bitte an Kinderarzt, Hebamme oder Apotheke.</p>
+
+  <div class="step" id="gespeicherte-reisen-wrap" hidden>
+    <span class="step-label">Deine gespeicherten Reisen</span>
+    <div class="reisen-liste" id="gespeicherte-reisen"></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <details class="safety">
+    <summary>Sicherheit zuerst · Verdünnung, Alter, Tabu-Öle <span>+</span></summary>
+    <div class="safety-body">
+      <h3>Verdünnung nach Alter</h3>
+      <p style="font-size:14px;color:var(--tinte-weich)">Ätherische Öle kommen bei Kindern nie pur auf die Haut. Immer in ein Trägeröl, zum Beispiel Jojoba oder Mandelöl. Die Angaben beziehen sich auf 30 ml Trägeröl.</p>
+      <p style="font-size:14px;color:var(--tinte-weich);margin-top:8px">Alle Rezepte in diesem Guide sind für die Hautanwendung gedacht. Hast du einen kleinen Reise-Diffuser dabei, kannst du die genannten Öle dort ebenfalls verwenden. Kein Muss, aber ein schönes Extra für unterwegs.</p>
+      <table>
+        <tr><th>Alter</th><th>Konzentration</th><th>Tropfen auf 30 ml</th></tr>
+        <tr><td>0 bis 6 Monate</td><td>0,25 %</td><td>1 bis 2 Tropfen</td></tr>
+        <tr><td>6 bis 12 Monate</td><td>bis 0,5 %</td><td>bis 3 Tropfen</td></tr>
+        <tr><td>1 bis 5 Jahre</td><td>1 bis 2 %</td><td>6 bis 12 Tropfen</td></tr>
+        <tr><td>6 bis 11 Jahre</td><td>1 bis 5 %</td><td>6 bis 30 Tropfen</td></tr>
+        <tr><td>Erwachsene</td><td>2 bis 3 %</td><td>12 bis 18 Tropfen</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px">Werte für 1 Jahr und älter nach den Verdünnungsrichtlinien der essential Knowledge Series, Werte für 0 bis 12 Monate nach dem Fachbuch "Natürlich Mama" (JOY Verlag). Für Babys ist die Auswahl bewusst kleiner gehalten, wähle unten "0–6 Monate" oder "6–12 Monate", um nur die für dieses Alter geeigneten Karten zu sehen.</p>
+
+      <h3>Diese Öle bleiben zuhause</h3>
+      <div class="taboo">
+        <b>Unter 6 Jahren tabu:</b> Pfefferminze, Eukalyptus, Rosmarin, Kampfer, Cajeput, Niauli. Menthol und Cineol können bei kleinen Kindern die Atmung reizen, besonders im Gesicht und im Nasenbereich. Das gilt auch für dich, wenn ihr zusammen im geschlossenen Auto sitzt: Dein Pfefferminzöl atmet dein Kind mit.
+      </div>
+      <div class="taboo" style="margin-top:8px">
+        <b>Sonne und Zitrus:</b> Kaltgepresste Zitrusöle wie Bergamotte, Zitrone und Limette machen die Haut lichtempfindlich. Nach dem Auftragen 12 bis 18 Stunden nicht in die direkte Sonne. Rote Mandarine ist die entspannte Ausnahme und deshalb das Kinder-Zitrusöl der Wahl.
+      </div>
+
+      <h3>Die Grundregeln</h3>
+      <table>
+        <tr><td>Innerlich nur für dich</td><td>dōTERRA bietet Öle in Lebensmittelqualität an, die laut Etikett auch von Erwachsenen innerlich angewendet werden können. Bei deinem Kind bleibt das tabu, unabhängig von der Marke.</td></tr>
+        <tr><td>Nie ins Ohr</td><td>Auch nicht bei Ohrendruck im Flug. Nur außen um das Ohr herum, verdünnt.</td></tr>
+        <tr><td>Erst testen</td><td>Eine kleine Stelle in der Armbeuge, 24 Stunden vor der Reise. Kein neues Öl unterwegs zum ersten Mal.</td></tr>
+        <tr><td>Weniger reicht</td><td>Kindernasen sind empfindlicher. Ein Tropfen wirkt oft schon zu viel, wenn drei drin sind.</td></tr>
+        <tr><td>Empfindliche Stellen meiden</td><td>Augen und Augenumgebung, verletzte oder offene Haut, das Naseninnere, der Gehörgang. Dort nie ätherische Öle auftragen, auch nicht verdünnt.</td></tr>
+        <tr><td>Kein Plastik</td><td>Ätherische Öle können Weichmacher aus Kunststoff lösen. Nutze zum Mischen und Nachfüllen Glasflaschen, nie Plastikbehälter oder -flaschen.</td></tr>
+      </table>
+
+      <p class="disclaimer">Dieser Guide ist ein Wohlfühl-Nachschlagewerk, kein medizinischer Rat. Bei Frühchen, in der Schwangerschaft, bei Erkrankungen, Asthma oder Epilepsie sprich vorher mit Kinderarzt, Hebamme oder Apotheke.</p>
+    </div>
+  </details>
+
+  <div class="suche-wrap">
+    <span class="suche-label">Direkt zur Situation</span>
+    <input type="text" id="suche" placeholder="z. B. Zahnen, Übelkeit, Insektenstich …" autocomplete="off">
+  </div>
+  <div id="suche-ergebnisse"></div>
+
+  <div class="step">
+    <span class="step-label">1 · Wie alt ist dein Kind?</span>
+    <div class="opts" id="alter">
+      <button class="opt" data-v="baby1" aria-pressed="false">0–6 Monate<small>0,25 % Verdünnung</small></button>
+      <button class="opt" data-v="baby2" aria-pressed="false">6–12 Monate<small>bis 0,5 % Verdünnung</small></button>
+      <button class="opt" data-v="kleinkind" aria-pressed="true">1–5 Jahre<small>1–2 % Verdünnung</small></button>
+      <button class="opt" data-v="aelter" aria-pressed="false">6–11 Jahre<small>ältere Geschwister</small></button>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-label">2 · Wie viele Tage seid ihr weg?</span>
+    <div class="stepper">
+      <button class="step-btn" id="minus" aria-label="Ein Tag weniger">−</button>
+      <input id="days" type="number" min="1" max="60" value="2" inputmode="numeric" aria-label="Anzahl der Reisetage">
+      <button class="step-btn" id="plus" aria-label="Ein Tag mehr">+</button>
+      <span class="days-unit" id="days-unit">Tage</span>
+    </div>
+    <div class="opts" id="dauer">
+      <button class="opt" data-v="kurz" aria-pressed="true">Kurztrip<small>1 bis 2 Tage, Wochenende</small></button>
+      <button class="opt" data-v="lang" aria-pressed="false">Mehrtagesreise<small>ab 3 Tagen, Urlaub</small></button>
+    </div>
+    <p class="hint" id="hint">Basis-Set reicht, Fokus auf Fahrt und erste Nacht.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-label">3 · Womit reist ihr?</span>
+    <div class="opts" id="mittel">
+      <button class="opt" data-v="auto" aria-pressed="false">Auto<small>Eigenes Tempo, eigene Pausen</small></button>
+      <button class="opt" data-v="flug" aria-pressed="false">Flugzeug<small>Gate, Boarding, 100-ml-Regel</small></button>
+    </div>
+  </div>
+
+  <section id="result" hidden>
+    <div class="result-head">
+      <div class="seal">
+        <span>Regel Nr. 1</span>
+        <strong>Duft&#8209;<br>Anker</strong>
+        <span>immer dabei</span>
+      </div>
+      <div>
+        <h2 id="r-title"></h2>
+        <p id="r-sub"></p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="kind" aria-selected="true">Für dein Kind</button>
+      <button class="tab" role="tab" data-t="mama" aria-selected="false">Für dich</button>
+      <button class="tab" role="tab" data-t="pack" aria-selected="false">Packliste</button>
+    </div>
+    <div class="panel" id="panel"></div>
+
+    <div class="save-reise">
+      <input type="text" id="reise-name" placeholder="Name für diese Reise, z. B. Oma &amp; Opa" maxlength="40">
+      <button id="reise-speichern-btn" type="button">Reise speichern</button>
+      <span class="save-status" id="reise-save-status"></span>
+    </div>
+  </section>
+
+  <div class="boni">
+    <span class="boni-label">Deine Boni</span>
+    <div class="boni-grid">
+      <a class="boni-karte" href="roll-on-rezepte.html">
+        <span class="titel">Roll-on-Rezepte</span>
+        <span class="beschreibung">Fertige Rezepturen zum Nachmischen, bevor die Reise losgeht.</span>
+        <span class="pfeil">Ansehen →</span>
+      </a>
+      <a class="boni-karte" href="erste-hilfe-karte.html">
+        <span class="titel">Erste-Hilfe-Karte</span>
+        <span class="beschreibung">Alles auf einen Blick, zum Ausdrucken oder als Screenshot.</span>
+        <span class="pfeil">Ansehen →</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="bestell-link">Öle noch nicht zuhause? <a href="bestellung.html">Hier bestellen →</a></p>
+
+  <footer>Reise-Öl-Guide · Nachschlagewerk für Familien unterwegs</footer>
+</div>
+
+<script>
+/* ---------- Daten ---------- */
+const ANKER = {
+  kind: {
+    oil:"Duft-Anker: euer Öl von zuhause",
+    age:"jedes Alter",
+    why:"Das eine Öl, das dein Kind schon aus der Einschlafroutine kennt.",
+    how:"<b>So geht's:</b> Zwei Wochen vor der Reise jeden Abend dasselbe Öl ins Einschlafritual holen, zum Beispiel Lavendel auf die Fußsohlen. Unterwegs riecht das fremde Bett dann nach zuhause. Ein Tropfen aufs Kuscheltier, fertig. Das ist der stärkste Hebel im ganzen Guide, und er kostet nichts."
+  }
+};
+
+const DATA = {
+  "kurz-auto": {
+    title:"Kurztrip mit dem Auto",
+    sub:"Ein bis zwei Tage, die Hauptbaustellen sind Reiseübelkeit, Quengeln auf der Rückbank und ein fremdes Bett.",
+    kind:[
+      {oil:"Ingwer", age:"ab 2 Jahren", why:"Der Klassiker bei Reiseübelkeit.", how:"<b>Nur schnuppern:</b> 1 Tropfen auf einen Riechstift oder ein Taschentuch, das dein Kind selbst in der Hand hält. Nicht auf die Haut, nicht in den Diffuser. Selbst dosieren dürfen beruhigt zusätzlich."},
+      {oil:"Rote Mandarine", age:"ab 1 Jahr", why:"Gegen Unruhe und Quengeln, ohne müde zu machen.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf den Kragen oder auf einen Filz-Anhänger am Kindersitz. Wirkt auch bei dir, das ist der Punkt."},
+      {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Runterkommen nach dem Aussteigen, Einschlafen im fremden Bett.", how:"<b>So geht's:</b> Roll-on in 1-Prozent-Verdünnung, abends auf Nacken und Fußsohlen einmassieren. Achte auf <i>Lavandula angustifolia</i>, nicht Lavandin."},
+      {oil:"Zitrone", age:"ab 2 Jahren", why:"Frische Nase, wenn die Luft im Auto steht.", how:"<b>Nur über die Nase:</b> 1 Tropfen auf ein Tuch am Lüftungsgitter. Nicht auf die Haut, wenn danach Sonne kommt."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen, anderer Rhythmus, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Liegen in der Schale.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen. Bei Zwischenstopps das Kind kurz aus der Schale nehmen, damit die Haut atmen kann."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Auto beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente auf der Rückbank.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Kindersitz.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe auf der Rückbank.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
+    ],
+    mama:[
+      {oil:"Grapefruit oder Zitrone", age:"für dich", why:"Wach am Steuer, ohne das Kind zu beduften.", how:"<b>So geht's:</b> Riechstift direkt unter deiner Nase. Pfefferminze wäre dein Reflex, aber im geschlossenen Auto atmet dein Kind sie mit. Deshalb Zitrus."},
+      {oil:"Weihrauch", age:"für dich", why:"Für den Moment, in dem hinten alles eskaliert.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf die Handgelenke, an der nächsten Ampel. Dreimal tief ein und aus."},
+      {oil:"Lavendel fein", age:"für dich", why:"Ankommen und abschalten, wenn das Kind schläft.", how:"<b>So geht's:</b> Derselbe Roll-on wie beim Kind. Ein Fläschchen weniger im Gepäck."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
+    ],
+    pack:[
+      {t:"Riechstift Ingwer", s:"vorbereitet, nicht erst im Auto"},
+      {t:"Roll-on Lavendel, 1 Prozent", s:"10 ml reichen"},
+      {t:"Roll-on Mandarine", s:"für unterwegs am Kindersitz"},
+      {t:"Riechstift Zitrus für dich", s:"in die Türablage, nicht in die Tasche"},
+      {t:"Trägeröl, 30 ml", s:"Jojoba, hält lange"},
+      {t:"Spuckbeutel und Feuchttücher", s:"greifbar, nicht im Kofferraum"},
+      {t:"Kuscheltier mit Duft-Anker", s:"der wichtigste Gegenstand im Auto"},
+      {t:"Wasser und Snacks ohne Zucker", s:"voller Bauch plus Kurven ist keine gute Idee"}
+    ]
+  },
+
+  "kurz-flug": {
+    title:"Kurztrip mit dem Flugzeug",
+    sub:"Enge, Warten, Ohrendruck und ein Kind, das nicht raus kann. Alles unter 100 ml, alles auslaufsicher.",
+    kind:[
+      {oil:"Rote Mandarine", age:"ab 1 Jahr", why:"Für Boarding und Warteschlange, wenn die Anspannung steigt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf den Kragen, bevor ihr zum Gate geht. Nicht erst, wenn geweint wird."},
+      {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Vor dem Start, damit der Körper aus dem Alarm kommt.", how:"<b>So geht's:</b> Roll-on auf Handgelenke und Nacken beim Anschnallen. Dazu Hand auf den Brustkorb und langsam atmen, dein Kind macht das mit."},
+      {oil:"Römische Kamille", age:"ab 1 Jahr", why:"Das Notfall-Öl bei Reizüberflutung und Meltdown.", how:"<b>So geht's:</b> Roll-on, 1 Prozent, auf die Fußsohlen. Sanftestes Öl im Set, du kannst nicht viel falsch machen."},
+      {oil:"Ingwer", age:"ab 2 Jahren", why:"Turbulenzen und flauer Magen.", how:"<b>Nur schnuppern:</b> Riechstift. Und: Ohrendruck löst kein Öl. Trinken, saugen, gähnen. Nie etwas ins Ohr geben."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen am Zielort, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Sitzen im Flugzeug.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Flieger beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente beim Boarding.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Flugzeug.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe und Reizüberflutung im Flieger.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
+    ],
+    mama:[
+      {oil:"Lavendel fein", age:"für dich", why:"Wenn Flug plus Kind plus Blicke der anderen zu viel wird.", how:"<b>So geht's:</b> Roll-on ans Handgelenk, Handrücken an die Nase, vier Sekunden ein, sechs Sekunden aus."},
+      {oil:"Weihrauch", age:"für dich", why:"Tiefer atmen, wenn der Kopf schon dreht.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in die Handfläche vor dem Boarding."},
+      {oil:"Rote Mandarine", age:"für dich", why:"Stimmung halten, auch bei zwei Stunden Verspätung.", how:"<b>So geht's:</b> Dasselbe Fläschchen wie beim Kind. Am Kragen reicht."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
+    ],
+    pack:[
+      {t:"Alle Roll-ons in einen Zip-Beutel", s:"1 Liter, durchsichtig, jedes Fläschchen unter 100 ml"},
+      {t:"Roll-on statt Tropfflasche", s:"läuft im Druck nicht aus, tropft nicht auf den Sitznachbarn"},
+      {t:"Riechstift Ingwer", s:"gilt nicht als Flüssigkeit, kommt in die Sitztasche"},
+      {t:"Roll-on Lavendel und Kamille", s:"eins für Ruhe, eins für den Notfall"},
+      {t:"Kuscheltier mit Duft-Anker", s:"nicht in den aufgegebenen Koffer, niemals"},
+      {t:"Trinkflasche leer mitnehmen", s:"nach der Kontrolle füllen, Trinken hilft den Ohren"},
+      {t:"Schnuller, Stillen oder Trinkbecher für Start und Landung", s:"das ersetzt jedes Öl"},
+      {t:"Wechselshirt für dich", s:"nicht nur für das Kind"}
+    ]
+  },
+
+  "lang-auto": {
+    title:"Mehrtagesreise mit dem Auto",
+    sub:"Lange Fahrt plus fremde Umgebung plus Alltag ohne eure Routinen. Jetzt zählt nicht nur die Fahrt, sondern die ganze Woche.",
+    kind:[
+      {oil:"Ingwer", age:"ab 2 Jahren", why:"Reiseübelkeit auf Hin- und Rückfahrt.", how:"<b>Nur schnuppern:</b> Riechstift in Reichweite, nicht im Kofferraum."},
+      {oil:"Rote Mandarine", age:"ab 1 Jahr", why:"Unruhe auf der Rückbank, Stimmung im Ferienhaus.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf den Kragen, abends in die Duftlampe, sehr sparsam."},
+      {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Der Schlafanker im fremden Bett, jeden Abend gleich.", how:"<b>So geht's:</b> Roll-on, 1 Prozent, Fußsohlen und Nacken. Gleiche Uhrzeit, gleicher Ablauf wie zuhause. Genau das ist der Trick."},
+      {oil:"Zedernholz", age:"ab 2 Jahren", why:"Erdend, wenn dein Kind nachts in einem fremden Zimmer aufwacht.", how:"<b>So geht's:</b> 1 Tropfen verdünnt, mit Lavendel im selben Roll-on. Riecht warm, nicht süß."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen, anderer Rhythmus, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Liegen in der Schale.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen. Bei Zwischenstopps das Kind kurz aus der Schale nehmen, damit die Haut atmen kann."},
+      {oil:"Teebaum", age:"ab 2 Jahren", why:"Aufgeschürftes Knie, Reisehygiene.", how:"<b>Stark verdünnt:</b> maximal 1 Prozent, nur auf kleine Schrammen. Erst reinigen, dann pflegen."},
+      {oil:"Zedernholz, Citronella oder TerraShield", age:"ab 3 Jahren", why:"Mücken am See und auf der Terrasse.", how:"<b>So geht's:</b> Am schnellsten mit TerraShield fertig aufsprühen. Selbst gemischt: Zedernholz oder Citronella, 1 Prozent in Trägeröl, dünn auf freie Hautstellen. Nicht ins Gesicht. Alle zwei Stunden erneuern, ätherische Öle halten kürzer als Chemie."},
+      {oil:"Weihrauch", age:"ab 1 Jahr", why:"Für Tage, an denen sich dein Kind einfach nicht wohl fühlt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl auf Hand- und Fußsohlen einmassieren, am besten vor dem Schlafen. Kein Ersatz für ärztlichen Rat bei Fieber oder anhaltenden Beschwerden."},
+      {oil:"dōTERRA Air", nurAb6:true, age:"ab 6 Jahren", why:"Für ein freies Gefühl beim Atmen, wenn die Nase mal wieder zu ist.", how:"<b>So geht's:</b> Verdünnt auf die Brust auftragen. Enthält Eukalyptus und Pfefferminze, deshalb erst ab 6 Jahren geeignet. Bei jüngeren Kindern greifst du stattdessen zum Weihrauch oben."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Lavendel fein mit Cajeput", age:"ab 1 Jahr", why:"Für Tage, an denen die Nase zu ist und die Laune leidet.", how:"<b>So geht's:</b> Cajeput ist kein dōTERRA-Öl, hier weichen wir bewusst auf eine andere Marke aus. Stark verdünnt (max. 0,5 Prozent, 1 Tropfen Cajeput plus 1 Tropfen Lavendel fein auf 10 ml Trägeröl) auf die Brust auftragen. Nur bei Kindern, die schon selbst abhusten können, sonst kann sich Schleim stauen. Alternative: 2 Tropfen Cajeput in den Diffuser."},
+      {oil:"Calendulaöl", age:"ab 1 Jahr", why:"Für den wunden Po nach langem Sitzen im Kindersitz.", how:"<b>So geht's:</b> Calendulaöl ist ebenfalls kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl für den Windelbereich. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."},
+      {oil:"Helichrysum (Immortelle)", age:"ab 1 Jahr", why:"Für Beulen und blaue Flecken, wenn beim Toben mal wieder was passiert.", how:"<b>So geht's:</b> Am einfachsten mit Helichrysum Touch, das ist schon mit Trägeröl vorverdünnt. Punktuell auf die betroffene Stelle auftragen, nicht auf offene Haut."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Auto beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente auf der Rückbank.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Kindersitz.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker im fremden Bett, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe auf der Rückbank und Reizüberflutung am Zielort.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
+    ],
+    mama:[
+      {oil:"Grapefruit oder Zitrone", age:"für dich", why:"Wach am Steuer, ohne Kinderlungen zu beduften.", how:"<b>So geht's:</b> Riechstift unter der Nase, plus echte Pausen. Alle zwei Stunden raus, das kann kein Öl ersetzen."},
+      {oil:"Weihrauch mit Copaiba", age:"für dich", why:"Nacken und Rücken nach sechs Stunden Fahrt.", how:"<b>So geht's:</b> 2 bis 3 Prozent in Trägeröl, abends einmassieren. Warm zwischen den Händen anwärmen."},
+      {oil:"Lavendel fein", age:"für dich", why:"Schlafen im fremden Bett, auch für dich.", how:"<b>So geht's:</b> Roll-on. Nimm bewusst dein eigenes Ritual mit, nicht nur das des Kindes."},
+      {oil:"Pfefferminze", age:"nur du, nie im Auto", why:"Kopf und Verdauung nach zu viel Restaurant.", how:"<b>Wichtig:</b> Nur außerhalb des Autos und nicht in geschlossenen Räumen mit Kind unter 6. Verdünnt in den Nacken, Abstand zum Gesicht."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
+    ],
+    pack:[
+      {t:"Basis-Set: Lavendel, Mandarine, Kamille, Ingwer", s:"vier Öle decken 90 Prozent ab"},
+      {t:"Urlaubs-Ergänzung: Zedernholz, Teebaum, Fenchel", s:"nur wenn ihr länger als 3 Tage bleibt"},
+      {t:"Trägeröl, 100 ml", s:"reicht für die Woche und für Sonnenbrand-Pflege"},
+      {t:"3 leere Roll-ons", s:"unterwegs neu mischen statt Fläschchen schleppen"},
+      {t:"Insektenschutz: TerraShield fertig oder Zedernholz/Citronella selbst gemischt", s:"TerraShield spart das Mischen, sonst vor der Abreise selbst ansetzen"},
+      {t:"Kuscheltier mit Duft-Anker", s:"und ein Ersatz-Fläschchen des Anker-Öls"},
+      {t:"Abendritual im Koffer", s:"gleiche Gutenachtgeschichte, gleiches Öl, gleiche Reihenfolge"},
+      {t:"Öle dunkel und kühl lagern", s:"nicht im Auto in der Sonne, das killt sie"},
+      {t:"Beim Camping: nicht in die Kühlbox, nicht ins heiße Zelt", s:"im Schatten eingegraben halten Öle die Temperatur am stabilsten"},
+      {t:"Spuckbeutel, Feuchttücher, Wechselkleidung", s:"griffbereit im Innenraum"}
+    ]
+  },
+
+  "lang-flug": {
+    title:"Mehrtagesreise mit dem Flugzeug",
+    sub:"Flug, fremdes Land, oft andere Zeitzone. Der Flug ist der kurze Teil, der Rhythmus ist die eigentliche Aufgabe.",
+    kind:[
+      {oil:"Rote Mandarine", age:"ab 1 Jahr", why:"Anspannung beim Boarding, Stimmung in den ersten fremden Tagen.", how:"<b>So geht's:</b> 1 Tropfen verdünnt auf den Kragen vor dem Gate. Morgens im Urlaub ebenfalls, das setzt den Tagesstart."},
+      {oil:"Lavendel fein", age:"ab 1 Jahr", why:"Der Schlafanker, im Flieger und dann jeden Abend.", how:"<b>So geht's:</b> Roll-on auf Fußsohlen. Gleiches Öl wie zuhause, sonst funktioniert der Anker nicht."},
+      {oil:"Römische Kamille", age:"ab 1 Jahr", why:"Reizüberflutung, Meltdown, zu viele fremde Menschen.", how:"<b>So geht's:</b> Roll-on, 1 Prozent, Fußsohlen. Dazu raus aus der Situation, wenn möglich."},
+      {oil:"Ingwer", age:"ab 2 Jahren", why:"Turbulenzen, Bustransfer, Bootsausflug.", how:"<b>Nur schnuppern:</b> Riechstift bleibt die ganze Reise in der Handtasche."},
+      {oil:"Fenchel oder Ingwer als Bauchöl", age:"ab 2 Jahren", why:"Fremdes Essen am Zielort, drückender Bauch.", how:"<b>So geht's:</b> 1 Prozent in Trägeröl, im Uhrzeigersinn um den Bauchnabel massieren. Warme Hände, das ist die halbe Miete."},
+      {oil:"Lavendel fein (Haut)", age:"ab 1 Jahr", why:"Für Hautrötungen durch Hitze und langes Sitzen im Flugzeug.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl dünn auf die betroffene Stelle auftragen."},
+      {oil:"Zedernholz", age:"ab 2 Jahren", why:"Bei Zeitverschiebung, damit der Abend sich nach Abend anfühlt.", how:"<b>So geht's:</b> Abends mit Lavendel im Roll-on, Licht dimmen. Morgens dagegen Zitrus und Tageslicht. Der Duft gibt dem Körper die Uhrzeit vor."},
+      {oil:"Teebaum", age:"ab 2 Jahren", why:"Kleine Wunden, Sandkorn-Schrammen, Reisehygiene.", how:"<b>Stark verdünnt:</b> maximal 1 Prozent. Für die Hände lieber normales Handgel, das ist ehrlicher."},
+      {oil:"Zedernholz, Citronella oder TerraShield", age:"ab 3 Jahren", why:"Mücken am Zielort.", how:"<b>Wichtig:</b> TerraShield fertig ist die unkomplizierteste Reisevariante. In Regionen mit Malaria oder Dengue reicht ätherisches Öl aber nicht. Da gehört ein geprüftes Mittel dazu, ohne Diskussion."},
+      {oil:"Weihrauch", age:"ab 1 Jahr", why:"Für Tage, an denen der neue Ort und das viele Neue einfach zu viel werden.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl auf Hand- und Fußsohlen einmassieren, am besten vor dem Schlafen. Kein Ersatz für ärztlichen Rat bei Fieber oder anhaltenden Beschwerden."},
+      {oil:"dōTERRA Air", nurAb6:true, age:"ab 6 Jahren", why:"Für ein freies Gefühl beim Atmen, wenn die Nase mal wieder zu ist.", how:"<b>So geht's:</b> Verdünnt auf die Brust auftragen. Enthält Eukalyptus und Pfefferminze, deshalb erst ab 6 Jahren geeignet. Bei jüngeren Kindern greifst du stattdessen zum Weihrauch oben."},
+      {oil:"Copaiba", age:"ab 1 Jahr", why:"Für unruhige Momente, wenn gerade wieder ein Zahn kommt.", how:"<b>So geht's:</b> 1 Tropfen stark verdünnt in Trägeröl außen auf Wange und Kieferpartie einmassieren, nie direkt in den Mundbereich. Copaiba gilt als eines der sanftesten Öle überhaupt."},
+      {oil:"Lavendel fein mit Cajeput", age:"ab 1 Jahr", why:"Für Tage im Flieger oder am Zielort, an denen die Nase zu ist.", how:"<b>So geht's:</b> Cajeput ist kein dōTERRA-Öl, hier weichen wir bewusst auf eine andere Marke aus. Stark verdünnt (max. 0,5 Prozent, 1 Tropfen Cajeput plus 1 Tropfen Lavendel fein auf 10 ml Trägeröl) auf die Brust auftragen. Nur bei Kindern, die schon selbst abhusten können, sonst kann sich Schleim stauen. Alternative: 2 Tropfen Cajeput in den Diffuser."},
+      {oil:"Calendulaöl", age:"ab 1 Jahr", why:"Für den wunden Po nach langem Sitzen im Flugzeug oder Transfer.", how:"<b>So geht's:</b> Calendulaöl ist ebenfalls kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl für den Windelbereich. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."},
+      {oil:"Helichrysum (Immortelle)", age:"ab 1 Jahr", why:"Für Beulen und blaue Flecken, wenn am Zielort mal wieder was passiert.", how:"<b>So geht's:</b> Am einfachsten mit Helichrysum Touch, das ist schon mit Trägeröl vorverdünnt. Punktuell auf die betroffene Stelle auftragen, nicht auf offene Haut."},
+      {oil:"Lavendel fein", band:"baby1", age:"0–6 Monate", why:"Der vertraute Duft von zuhause hilft auch im Flieger beim Einschlafen.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung, 1 Tropfen auf 30 ml Trägeröl. Auf die Fußsohlen streichen, nie pur."},
+      {oil:"Mandarine rot", band:"baby1", age:"0–6 Monate", why:"Für ruhigere Momente beim Boarding und in der Kabine.", how:"<b>So geht's:</b> 0,25 Prozent Verdünnung. 1 Tropfen verdünnt auf den Strampler-Kragen, nicht direkt auf die Gesichtshaut."},
+      {oil:"Calendulaöl", band:"baby1", age:"0–6 Monate", why:"Für den wunden Po nach langem Sitzen im Flugzeug.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl, klassisch für den Windelbereich. Pur dünn auftragen."},
+      {oil:"Lavendel fein", band:"baby2", age:"6–12 Monate", why:"Der Schlafanker, jetzt etwas höher dosiert.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, 2 Tropfen auf 30 ml Trägeröl. Auf Fußsohlen und Nacken."},
+      {oil:"Kamille römisch", band:"baby2", age:"6–12 Monate", why:"Für Unruhe und Reizüberflutung im Flieger.", how:"<b>So geht's:</b> bis 0,5 Prozent Verdünnung, auf die Fußsohlen. Gilt als eines der sanftesten Öle für dieses Alter."},
+      {oil:"Calendulaöl", band:"baby2", age:"6–12 Monate", why:"Für den wunden Po nach langem Sitzen.", how:"<b>So geht's:</b> Calendulaöl ist kein dōTERRA-Produkt, sondern ein mildes Ringelblumen-Pflegeöl. Pur oder mit 1 Tropfen Lavendel fein gemischt dünn auftragen."}
+    ],
+    mama:[
+      {oil:"Lavendel fein", age:"für dich", why:"Flugangst, Enge, das Gefühl, alle schauen zu dir.", how:"<b>So geht's:</b> Roll-on ans Handgelenk, vier Sekunden ein, sechs Sekunden aus."},
+      {oil:"Weihrauch", age:"für dich", why:"Ankommen, wenn der Kopf noch im Transfer steckt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in die Handflächen, drei tiefe Züge, dann erst auspacken."},
+      {oil:"Zitrone oder Grapefruit", age:"für dich", why:"Morgens gegen den Zeitzonen-Nebel.", how:"<b>So geht's:</b> Riechstift plus 20 Minuten Tageslicht direkt nach dem Aufstehen. Das Licht macht die Arbeit, das Öl macht die Routine."},
+      {oil:"Copaiba mit Lavendel", age:"für dich", why:"Rücken nach Nächten in fremden Betten und Kind auf der Hüfte.", how:"<b>So geht's:</b> 2 bis 3 Prozent in Trägeröl, abends."},
+      {oil:"On Guard", age:"für dich", why:"Mein Öl, wenn der Zahn drückt.", how:"<b>So geht's:</b> 1 Tropfen verdünnt in Trägeröl außen auf die Wange auftragen, nie direkt auf Zahn oder Zahnfleisch. Bei anhaltenden Zahnschmerzen gehört das zum Zahnarzt."}
+    ],
+    pack:[
+      {t:"Handgepäck: Roll-ons im Zip-Beutel", s:"jedes Fläschchen unter 100 ml, Beutel maximal 1 Liter"},
+      {t:"Riechstift Ingwer und Riechstift Zitrus", s:"keine Flüssigkeit, dürfen lose ins Handgepäck"},
+      {t:"Roll-on Lavendel und Kamille ins Handgepäck", s:"nicht in den Koffer, du brauchst sie im Flug"},
+      {t:"Trägeröl und Nachfüll-Öle in den Koffer", s:"in Zip-Beutel, Druck lässt Fläschchen auslaufen"},
+      {t:"Kuscheltier mit Duft-Anker", s:"immer am Körper, nie im aufgegebenen Gepäck"},
+      {t:"TerraShield für Insektenschutz einpacken", s:"in Tropenregionen zusätzlich ein geprüftes Mittel nach Zielort"},
+      {t:"Zeitzonen-Plan: morgens Zitrus, abends Lavendel", s:"ab Tag 1 durchziehen, auch wenn alle müde sind"},
+      {t:"Trinkflasche leer durch die Kontrolle", s:"trockene Kabinenluft, viel trinken"},
+      {t:"Ein Abendritual, das in jeden Koffer passt", s:"Öl, Buch, gleiche Reihenfolge, überall auf der Welt"}
+    ]
+  }
+};
+
+/* ---------- Logik ---------- */
+let sel = {dauer:"kurz", tage:2, mittel:null, tab:"kind", alter:"kleinkind"};
+const packState = {};
+let activeReiseName = null;
+
+/* ---------- Gespeicherte Reisen (localStorage) ---------- */
+const REISEN_KEY = "travel-light-reisen";
+
+function ladeReisen(){
+  try{
+    const raw = localStorage.getItem(REISEN_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+
+function speichereReisenListe(liste){
+  try{ localStorage.setItem(REISEN_KEY, JSON.stringify(liste)); }catch(e){ /* Speicher evtl. nicht verfügbar */ }
+}
+
+function zeigeSpeicherStatus(text){
+  const el = document.getElementById("reise-save-status");
+  if(!el) return;
+  el.textContent = text;
+  setTimeout(()=>{ if(el.textContent === text) el.textContent = ""; }, 3000);
+}
+
+function renderReisenListe(){
+  const liste = ladeReisen();
+  const wrap = document.getElementById("gespeicherte-reisen-wrap");
+  const box = document.getElementById("gespeicherte-reisen");
+  if(!liste.length){ wrap.hidden = true; return; }
+  wrap.hidden = false;
+  box.innerHTML = liste.map(r => {
+    const n = r.name.replace(/"/g, "&quot;");
+    return `<button class="reise-chip" type="button" data-name="${n}">${r.name}<span class="del" data-del="${n}" title="Reise löschen">×</span></button>`;
+  }).join("");
+  box.querySelectorAll(".reise-chip").forEach(btn=>{
+    btn.addEventListener("click", (e)=>{
+      if(e.target.dataset.del !== undefined){
+        e.stopPropagation();
+        loescheReise(e.target.dataset.del);
+        return;
+      }
+      ladeReiseIn(btn.dataset.name);
+    });
+  });
+}
+
+function loescheReise(name){
+  speichereReisenListe(ladeReisen().filter(r => r.name !== name));
+  if(activeReiseName === name) activeReiseName = null;
+  renderReisenListe();
+}
+
+function ladeReiseIn(name){
+  const eintrag = ladeReisen().find(r => r.name === name);
+  if(!eintrag) return;
+  activeReiseName = name;
+  Object.keys(packState).forEach(k => delete packState[k]);
+  Object.assign(packState, eintrag.packState || {});
+  sel.mittel = eintrag.mittel;
+  document.querySelectorAll("#mittel .opt").forEach(x=>{
+    x.setAttribute("aria-pressed", x.dataset.v === sel.mittel ? "true" : "false");
+  });
+  setDays(eintrag.tage);
+  sel.tab = "pack";
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.t === "pack" ? "true" : "false"));
+  renderPanel();
+  document.getElementById("reise-name").value = name;
+  zeigeSpeicherStatus(`"${name}" geladen`);
+}
+
+function autoSpeichereAktive(){
+  if(!activeReiseName) return;
+  const liste = ladeReisen();
+  const idx = liste.findIndex(r => r.name === activeReiseName);
+  if(idx < 0) return;
+  liste[idx] = {name:activeReiseName, tage:sel.tage, mittel:sel.mittel, packState:{...packState}, updatedAt:Date.now()};
+  speichereReisenListe(liste);
+}
+
+function speichereAktuelleReise(){
+  const input = document.getElementById("reise-name");
+  const name = (input.value || "").trim();
+  if(!name){ zeigeSpeicherStatus("Bitte einen Namen eingeben"); return; }
+  if(!sel.mittel){ zeigeSpeicherStatus("Bitte erst Auto oder Flugzeug wählen"); return; }
+  const liste = ladeReisen();
+  const idx = liste.findIndex(r => r.name === name);
+  const eintrag = {name, tage:sel.tage, mittel:sel.mittel, packState:{...packState}, updatedAt:Date.now()};
+  if(idx >= 0){ liste[idx] = eintrag; } else { liste.push(eintrag); }
+  speichereReisenListe(liste);
+  activeReiseName = name;
+  renderReisenListe();
+  zeigeSpeicherStatus(`"${name}" gespeichert`);
+}
+
+const daysEl = document.getElementById("days");
+
+function setDays(n){
+  n = Math.min(60, Math.max(1, parseInt(n,10) || 1));
+  daysEl.value = n;
+  sel.tage = n;
+  sel.dauer = n <= 2 ? "kurz" : "lang";
+
+  document.getElementById("days-unit").textContent = n === 1 ? "Tag" : "Tage";
+  document.querySelectorAll("#dauer .opt").forEach(b=>{
+    b.setAttribute("aria-pressed", b.dataset.v === sel.dauer ? "true" : "false");
+  });
+  document.getElementById("hint").textContent =
+    sel.dauer === "kurz" ? "Basis-Set reicht, Fokus auf Fahrt und erste Nacht."
+    : n <= 6 ? "Urlaubs-Set, Fokus auf Rhythmus und fremdes Bett."
+    : "Langes Set, plane Nachfüllen und feste Rituale ein.";
+  render();
+}
+
+document.getElementById("minus").onclick = () => setDays(sel.tage - 1);
+document.getElementById("plus").onclick  = () => setDays(sel.tage + 1);
+daysEl.oninput = () => { if(daysEl.value !== "") setDays(daysEl.value); };
+daysEl.onblur  = () => setDays(daysEl.value);
+
+document.querySelectorAll("#dauer .opt").forEach(b=>b.onclick=()=>{
+  setDays(b.dataset.v === "kurz" ? 2 : 7);
+});
+
+document.querySelectorAll("#mittel .opt").forEach(b=>b.onclick=()=>{
+  sel.mittel = b.dataset.v;
+  document.querySelectorAll("#mittel .opt").forEach(x=>{
+    x.setAttribute("aria-pressed", x.dataset.v === sel.mittel ? "true" : "false");
+  });
+  render();
+});
+document.querySelectorAll("#alter .opt").forEach(b=>b.onclick=()=>{
+  sel.alter = b.dataset.v;
+  document.querySelectorAll("#alter .opt").forEach(x=>{
+    x.setAttribute("aria-pressed", x.dataset.v === sel.alter ? "true" : "false");
+  });
+  renderSucheErgebnisse();
+  if(sel.mittel){ render(); }
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  sel.tab = b.dataset.t;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.t===sel.tab ? "true":"false"));
+  renderPanel();
+});
+
+function render(){
+  const res = document.getElementById("result");
+  if(!sel.dauer || !sel.mittel){ res.hidden = true; return; }
+  const d = DATA[`${sel.dauer}-${sel.mittel}`];
+  const t = sel.tage === 1 ? "1 Tag" : `${sel.tage} Tage`;
+  document.getElementById("r-title").textContent = `${t} · ${d.title}`;
+  document.getElementById("r-sub").textContent = d.sub;
+  res.hidden = false;
+  renderPanel();
+  res.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function card(o){
+  return `<div class="card">
+    <div class="card-top"><span class="oil">${o.oil}</span><span class="age">${o.age}</span></div>
+    <p class="why">${o.why}</p>
+    <p class="how">${o.how}</p>
+  </div>`;
+}
+
+function kartePasstZuAlter(karte){
+  if(sel.alter === "baby1" || sel.alter === "baby2"){
+    return karte.band === sel.alter;
+  }
+  if(karte.band) return false;
+  if(sel.alter === "kleinkind" && karte.nurAb6) return false;
+  return true;
+}
+
+function kartePasstZurSuche(karte, suchtext){
+  if(!suchtext) return true;
+  const heuhaufen = `${karte.oil} ${karte.why}`.toLowerCase();
+  return heuhaufen.includes(suchtext);
+}
+
+/* Zusammengeführte Liste aller Situationen, unabhängig von Tage/Verkehrsmittel,
+   für die Direkt-Suche ganz oben. lang-auto und lang-flug decken zusammen
+   alle Karten ab, Dopplungen werden über den Öl-Namen entfernt. */
+function alleSituationsKarten(){
+  const quelle = [...DATA["lang-auto"].kind, ...DATA["lang-flug"].kind];
+  const gesehen = new Set();
+  const ergebnis = [];
+  quelle.forEach(k=>{
+    const schluessel = `${k.oil}__${k.band || "kein-band"}`;
+    if(!gesehen.has(schluessel)){
+      gesehen.add(schluessel);
+      ergebnis.push(k);
+    }
+  });
+  return ergebnis;
+}
+
+function renderSucheErgebnisse(){
+  const box = document.getElementById("suche-ergebnisse");
+  const sucheEl = document.getElementById("suche");
+  const suchtext = sucheEl.value.trim().toLowerCase();
+  if(!suchtext){ box.innerHTML = ""; return; }
+
+  const treffer = alleSituationsKarten()
+    .filter(kartePasstZuAlter)
+    .filter(k => kartePasstZurSuche(k, suchtext));
+
+  if(!treffer.length){
+    box.innerHTML = `<p class="treffer-hinweis">Keine Treffer für "${sucheEl.value}". Versuch es mit einem anderen Begriff, z. B. dem Namen der Situation.</p>`;
+  } else {
+    box.innerHTML = treffer.map(card).join("");
+  }
+}
+
+function renderPanel(){
+  const d = DATA[`${sel.dauer}-${sel.mittel}`];
+  const p = document.getElementById("panel");
+  const key = `${sel.dauer}-${sel.mittel}`;
+
+  if(sel.tab === "kind"){
+    const passende = d.kind.filter(kartePasstZuAlter);
+    const babyHinweis = (sel.alter === "baby1" || sel.alter === "baby2")
+      ? `<p style="font-size:13px;color:var(--tinte-weich);margin-bottom:10px">Für dieses Alter zeigen wir bewusst nur wenige, geprüfte Öle. Bei Erkältung, Fieber oder anhaltenden Beschwerden bei Babys gilt: zuerst der Kinderarzt.</p>`
+      : "";
+    p.innerHTML = babyHinweis + card(ANKER.kind) + passende.map(card).join("");
+  } else if(sel.tab === "mama"){
+    p.innerHTML = d.mama.map(card).join("");
+  } else {
+    const items = d.pack.slice();
+    const ml = Math.max(30, Math.ceil(sel.tage * 10 / 10) * 10);
+    items.push({t:`Trägeröl: rund ${ml} ml einplanen`, s:`etwa 10 ml pro Reisetag für Roll-ons, Bauchöl und Pflege`});
+    if(sel.tage >= 8) items.push({t:"Nachfüll-Fläschchen für Lavendel und Mandarine", s:"bei mehr als einer Woche gehen die zwei Basis-Öle als Erstes zur Neige"});
+    p.innerHTML = `<ul class="pack">` + items.map((it,i)=>{
+      const id = `${key}-${i}`;
+      const on = packState[id] ? "checked" : "";
+      return `<li><label><input type="checkbox" data-id="${id}" ${on}><span>${it.t}<small>${it.s}</small></span></label></li>`;
+    }).join("") + `</ul>
+    <p class="pack-note">Häkchen bleiben gesetzt, solange dieses Fenster offen ist. Zum echten Abhaken am Kofferrand: ausdrucken.</p>`;
+    p.querySelectorAll("input").forEach(cb=>{
+      cb.onchange = () => {
+        packState[cb.dataset.id] = cb.checked;
+        autoSpeichereAktive();
+      };
+    });
+  }
+}
+
+document.getElementById("reise-speichern-btn").onclick = speichereAktuelleReise;
+document.getElementById("reise-name").addEventListener("input", (e)=>{
+  if(e.target.value.trim() !== activeReiseName) activeReiseName = null;
+});
+document.getElementById("reise-name").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter"){ e.preventDefault(); speichereAktuelleReise(); }
+});
+document.getElementById("suche").addEventListener("input", renderSucheErgebnisse);
+
+renderReisenListe();
+setDays(2);
+</script>
+</body>
+</html>
