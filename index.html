@@ -127,6 +127,27 @@ h1 em{font-style:italic;color:var(--braun)}
 .result-head p{font-size:15px;color:var(--tinte-weich);max-width:48ch}
 
 /* ---------- Tabs ---------- */
+.suche-wrap{
+  margin:22px 0 4px;background:var(--braun);padding:16px 18px;
+}
+.suche-label{
+  display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);margin-bottom:8px;font-weight:500;
+}
+.suche-wrap input{
+  width:100%;padding:13px 14px;
+  border:0;background:var(--weiss);
+  font-family:inherit;font-size:15px;color:var(--tinte);
+}
+.suche-wrap input::placeholder{color:var(--tinte-weich)}
+.suche-wrap input:focus-visible{outline:2px solid var(--tinte);outline-offset:1px}
+
+#suche-ergebnisse{margin-bottom:28px}
+#suche-ergebnisse:not(:empty){
+  border:1px solid var(--grau);border-top:0;background:var(--weiss);padding:8px 22px 18px;margin-bottom:24px;
+}
+#suche-ergebnisse .treffer-hinweis{font-size:13px;color:var(--tinte-weich);padding:14px 0 4px}
+
 .tabs{display:flex;border:1px solid var(--grau);border-top:0;background:var(--weiss)}
 .tab{
   flex:1;padding:14px 8px;background:none;border:0;border-right:1px solid var(--grau);
@@ -224,6 +245,12 @@ td:first-child{font-weight:500;white-space:nowrap}
 .disclaimer{font-size:13px;color:var(--tinte-weich);margin-top:22px}
 footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.04em}
 
+.bestell-link{
+  margin-top:22px;font-size:13px;color:var(--tinte-weich);text-align:center;
+}
+.bestell-link a{color:var(--braun);text-decoration:none;font-weight:500}
+.bestell-link a:hover{text-decoration:underline}
+
 /* ---------- Boni ---------- */
 .boni{margin-top:38px}
 .boni-label{
@@ -271,6 +298,50 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
   </div>
 
   <div class="rule"></div>
+
+  <details class="safety">
+    <summary>Sicherheit zuerst · Verdünnung, Alter, Tabu-Öle <span>+</span></summary>
+    <div class="safety-body">
+      <h3>Verdünnung nach Alter</h3>
+      <p style="font-size:14px;color:var(--tinte-weich)">Ätherische Öle kommen bei Kindern nie pur auf die Haut. Immer in ein Trägeröl, zum Beispiel Jojoba oder Mandelöl. Die Angaben beziehen sich auf 30 ml Trägeröl.</p>
+      <p style="font-size:14px;color:var(--tinte-weich);margin-top:8px">Alle Rezepte in diesem Guide sind für die Hautanwendung gedacht. Hast du einen kleinen Reise-Diffuser dabei, kannst du die genannten Öle dort ebenfalls verwenden. Kein Muss, aber ein schönes Extra für unterwegs.</p>
+      <table>
+        <tr><th>Alter</th><th>Konzentration</th><th>Tropfen auf 30 ml</th></tr>
+        <tr><td>0 bis 6 Monate</td><td>0,25 %</td><td>1 bis 2 Tropfen</td></tr>
+        <tr><td>6 bis 12 Monate</td><td>bis 0,5 %</td><td>bis 3 Tropfen</td></tr>
+        <tr><td>1 bis 5 Jahre</td><td>1 bis 2 %</td><td>6 bis 12 Tropfen</td></tr>
+        <tr><td>6 bis 11 Jahre</td><td>1 bis 5 %</td><td>6 bis 30 Tropfen</td></tr>
+        <tr><td>Erwachsene</td><td>2 bis 3 %</td><td>12 bis 18 Tropfen</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px">Werte für 1 Jahr und älter nach den Verdünnungsrichtlinien der essential Knowledge Series, Werte für 0 bis 12 Monate nach dem Fachbuch "Natürlich Mama" (JOY Verlag). Für Babys ist die Auswahl bewusst kleiner gehalten, wähle unten "0–6 Monate" oder "6–12 Monate", um nur die für dieses Alter geeigneten Karten zu sehen.</p>
+
+      <h3>Diese Öle bleiben zuhause</h3>
+      <div class="taboo">
+        <b>Unter 6 Jahren tabu:</b> Pfefferminze, Eukalyptus, Rosmarin, Kampfer, Cajeput, Niauli. Menthol und Cineol können bei kleinen Kindern die Atmung reizen, besonders im Gesicht und im Nasenbereich. Das gilt auch für dich, wenn ihr zusammen im geschlossenen Auto sitzt: Dein Pfefferminzöl atmet dein Kind mit.
+      </div>
+      <div class="taboo" style="margin-top:8px">
+        <b>Sonne und Zitrus:</b> Kaltgepresste Zitrusöle wie Bergamotte, Zitrone und Limette machen die Haut lichtempfindlich. Nach dem Auftragen 12 bis 18 Stunden nicht in die direkte Sonne. Rote Mandarine ist die entspannte Ausnahme und deshalb das Kinder-Zitrusöl der Wahl.
+      </div>
+
+      <h3>Die Grundregeln</h3>
+      <table>
+        <tr><td>Innerlich nur für dich</td><td>dōTERRA bietet Öle in Lebensmittelqualität an, die laut Etikett auch von Erwachsenen innerlich angewendet werden können. Bei deinem Kind bleibt das tabu, unabhängig von der Marke.</td></tr>
+        <tr><td>Nie ins Ohr</td><td>Auch nicht bei Ohrendruck im Flug. Nur außen um das Ohr herum, verdünnt.</td></tr>
+        <tr><td>Erst testen</td><td>Eine kleine Stelle in der Armbeuge, 24 Stunden vor der Reise. Kein neues Öl unterwegs zum ersten Mal.</td></tr>
+        <tr><td>Weniger reicht</td><td>Kindernasen sind empfindlicher. Ein Tropfen wirkt oft schon zu viel, wenn drei drin sind.</td></tr>
+        <tr><td>Empfindliche Stellen meiden</td><td>Augen und Augenumgebung, verletzte oder offene Haut, das Naseninnere, der Gehörgang. Dort nie ätherische Öle auftragen, auch nicht verdünnt.</td></tr>
+        <tr><td>Kein Plastik</td><td>Ätherische Öle können Weichmacher aus Kunststoff lösen. Nutze zum Mischen und Nachfüllen Glasflaschen, nie Plastikbehälter oder -flaschen.</td></tr>
+      </table>
+
+      <p class="disclaimer">Dieser Guide ist ein Wohlfühl-Nachschlagewerk, kein medizinischer Rat. Bei Frühchen, in der Schwangerschaft, bei Erkrankungen, Asthma oder Epilepsie sprich vorher mit Kinderarzt, Hebamme oder Apotheke.</p>
+    </div>
+  </details>
+
+  <div class="suche-wrap">
+    <span class="suche-label">Direkt zur Situation</span>
+    <input type="text" id="suche" placeholder="z. B. Zahnen, Übelkeit, Insektenstich …" autocomplete="off">
+  </div>
+  <div id="suche-ergebnisse"></div>
 
   <div class="step">
     <span class="step-label">1 · Wie alt ist dein Kind?</span>
@@ -332,45 +403,6 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
     </div>
   </section>
 
-  <details class="safety">
-    <summary>Sicherheit zuerst · Verdünnung, Alter, Tabu-Öle <span>+</span></summary>
-    <div class="safety-body">
-      <h3>Verdünnung nach Alter</h3>
-      <p style="font-size:14px;color:var(--tinte-weich)">Ätherische Öle kommen bei Kindern nie pur auf die Haut. Immer in ein Trägeröl, zum Beispiel Jojoba oder Mandelöl. Die Angaben beziehen sich auf 30 ml Trägeröl.</p>
-      <p style="font-size:14px;color:var(--tinte-weich);margin-top:8px">Alle Rezepte in diesem Guide sind für die Hautanwendung gedacht. Hast du einen kleinen Reise-Diffuser dabei, kannst du die genannten Öle dort ebenfalls verwenden. Kein Muss, aber ein schönes Extra für unterwegs.</p>
-      <table>
-        <tr><th>Alter</th><th>Konzentration</th><th>Tropfen auf 30 ml</th></tr>
-        <tr><td>0 bis 6 Monate</td><td>0,25 %</td><td>1 bis 2 Tropfen</td></tr>
-        <tr><td>6 bis 12 Monate</td><td>bis 0,5 %</td><td>bis 3 Tropfen</td></tr>
-        <tr><td>1 bis 5 Jahre</td><td>1 bis 2 %</td><td>6 bis 12 Tropfen</td></tr>
-        <tr><td>6 bis 11 Jahre</td><td>1 bis 5 %</td><td>6 bis 30 Tropfen</td></tr>
-        <tr><td>Erwachsene</td><td>2 bis 3 %</td><td>12 bis 18 Tropfen</td></tr>
-      </table>
-      <p style="font-size:13px;color:var(--tinte-weich);margin-top:6px">Werte für 1 Jahr und älter nach den Verdünnungsrichtlinien der essential Knowledge Series, Werte für 0 bis 12 Monate nach dem Fachbuch "Natürlich Mama" (JOY Verlag). Für Babys ist die Auswahl bewusst kleiner gehalten, wähle oben "0–6 Monate" oder "6–12 Monate", um nur die für dieses Alter geeigneten Karten zu sehen.</p>
-
-
-      <h3>Diese Öle bleiben zuhause</h3>
-      <div class="taboo">
-        <b>Unter 6 Jahren tabu:</b> Pfefferminze, Eukalyptus, Rosmarin, Kampfer, Cajeput, Niauli. Menthol und Cineol können bei kleinen Kindern die Atmung reizen, besonders im Gesicht und im Nasenbereich. Das gilt auch für dich, wenn ihr zusammen im geschlossenen Auto sitzt: Dein Pfefferminzöl atmet dein Kind mit.
-      </div>
-      <div class="taboo" style="margin-top:8px">
-        <b>Sonne und Zitrus:</b> Kaltgepresste Zitrusöle wie Bergamotte, Zitrone und Limette machen die Haut lichtempfindlich. Nach dem Auftragen 12 bis 18 Stunden nicht in die direkte Sonne. Rote Mandarine ist die entspannte Ausnahme und deshalb das Kinder-Zitrusöl der Wahl.
-      </div>
-
-      <h3>Die Grundregeln</h3>
-      <table>
-        <tr><td>Innerlich nur für dich</td><td>dōTERRA bietet Öle in Lebensmittelqualität an, die laut Etikett auch von Erwachsenen innerlich angewendet werden können. Bei deinem Kind bleibt das tabu, unabhängig von der Marke.</td></tr>
-        <tr><td>Nie ins Ohr</td><td>Auch nicht bei Ohrendruck im Flug. Nur außen um das Ohr herum, verdünnt.</td></tr>
-        <tr><td>Erst testen</td><td>Eine kleine Stelle in der Armbeuge, 24 Stunden vor der Reise. Kein neues Öl unterwegs zum ersten Mal.</td></tr>
-        <tr><td>Weniger reicht</td><td>Kindernasen sind empfindlicher. Ein Tropfen wirkt oft schon zu viel, wenn drei drin sind.</td></tr>
-        <tr><td>Empfindliche Stellen meiden</td><td>Augen und Augenumgebung, verletzte oder offene Haut, das Naseninnere, der Gehörgang. Dort nie ätherische Öle auftragen, auch nicht verdünnt.</td></tr>
-        <tr><td>Kein Plastik</td><td>Ätherische Öle können Weichmacher aus Kunststoff lösen. Nutze zum Mischen und Nachfüllen Glasflaschen, nie Plastikbehälter oder -flaschen.</td></tr>
-      </table>
-
-      <p class="disclaimer">Dieser Guide ist ein Wohlfühl-Nachschlagewerk, kein medizinischer Rat. Bei Frühchen, in der Schwangerschaft, bei Erkrankungen, Asthma oder Epilepsie sprich vorher mit Kinderarzt, Hebamme oder Apotheke.</p>
-    </div>
-  </details>
-
   <div class="boni">
     <span class="boni-label">Deine Boni</span>
     <div class="boni-grid">
@@ -386,6 +418,8 @@ footer{margin-top:40px;font-size:12px;color:var(--tinte-weich);letter-spacing:.0
       </a>
     </div>
   </div>
+
+  <p class="bestell-link">Öle noch nicht zuhause? <a href="https://www.doterra.com/DEIN-LINK-HIER" target="_blank" rel="noopener">Hier bestellen →</a></p>
 
   <footer>Reise-Öl-Guide · Nachschlagewerk für Familien unterwegs</footer>
 </div>
@@ -703,6 +737,7 @@ document.querySelectorAll("#alter .opt").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#alter .opt").forEach(x=>{
     x.setAttribute("aria-pressed", x.dataset.v === sel.alter ? "true" : "false");
   });
+  renderSucheErgebnisse();
   if(sel.mittel){ render(); }
 });
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
@@ -738,6 +773,46 @@ function kartePasstZuAlter(karte){
   if(karte.band) return false;
   if(sel.alter === "kleinkind" && karte.nurAb6) return false;
   return true;
+}
+
+function kartePasstZurSuche(karte, suchtext){
+  if(!suchtext) return true;
+  const heuhaufen = `${karte.oil} ${karte.why}`.toLowerCase();
+  return heuhaufen.includes(suchtext);
+}
+
+/* Zusammengeführte Liste aller Situationen, unabhängig von Tage/Verkehrsmittel,
+   für die Direkt-Suche ganz oben. lang-auto und lang-flug decken zusammen
+   alle Karten ab, Dopplungen werden über den Öl-Namen entfernt. */
+function alleSituationsKarten(){
+  const quelle = [...DATA["lang-auto"].kind, ...DATA["lang-flug"].kind];
+  const gesehen = new Set();
+  const ergebnis = [];
+  quelle.forEach(k=>{
+    const schluessel = `${k.oil}__${k.band || "kein-band"}`;
+    if(!gesehen.has(schluessel)){
+      gesehen.add(schluessel);
+      ergebnis.push(k);
+    }
+  });
+  return ergebnis;
+}
+
+function renderSucheErgebnisse(){
+  const box = document.getElementById("suche-ergebnisse");
+  const sucheEl = document.getElementById("suche");
+  const suchtext = sucheEl.value.trim().toLowerCase();
+  if(!suchtext){ box.innerHTML = ""; return; }
+
+  const treffer = alleSituationsKarten()
+    .filter(kartePasstZuAlter)
+    .filter(k => kartePasstZurSuche(k, suchtext));
+
+  if(!treffer.length){
+    box.innerHTML = `<p class="treffer-hinweis">Keine Treffer für "${sucheEl.value}". Versuch es mit einem anderen Begriff, z. B. dem Namen der Situation.</p>`;
+  } else {
+    box.innerHTML = treffer.map(card).join("");
+  }
 }
 
 function renderPanel(){
@@ -780,6 +855,7 @@ document.getElementById("reise-name").addEventListener("input", (e)=>{
 document.getElementById("reise-name").addEventListener("keydown", (e)=>{
   if(e.key === "Enter"){ e.preventDefault(); speichereAktuelleReise(); }
 });
+document.getElementById("suche").addEventListener("input", renderSucheErgebnisse);
 
 renderReisenListe();
 setDays(2);
